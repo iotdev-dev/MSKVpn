@@ -1,0 +1,64 @@
+[Русский](README.md) · **English** · [Changelog](CHANGELOG.en.md) · [Documentation](docs/README.en.md)
+
+![MSKVpn for Android, Windows and Linux](docs/cover.en.png)
+
+# MSKVpn
+
+**[Download 2.0.73](https://github.com/iotdev-dev/MSKVpn/releases/tag/v2.0.73)** · [Install the server](docs/install.en.md) · [Connect a device](docs/clients.en.md) · [Gallery](docs/gallery.en.md) · [Download the English demo](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.73/MSKVpn-Demo-2.0.73-EN.html)
+
+Run a VPN on your own Linux server. Create a subscription for each device in the web console, set an expiry date and traffic allowance, then share a QR invitation. Start with a single server and add regional nodes when you need more exits.
+
+**New in 2.0.73** · Choose English or Russian independently in the server setup wizard, console and client apps. Desktop 0.1.22 keeps the VPN connected when you close the window. [See what changed and how to upgrade](CHANGELOG.en.md).
+
+[![MSKVpn web console showing server locations, latency and connected devices](docs/overview.en.png)](docs/gallery.en.md)
+
+*MSKVpn Server 2.0.73 with sample data. Download the [offline tour](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.73/MSKVpn-Demo-2.0.73-EN.html) and open the HTML file in a browser to explore 16 screens without a running server.*
+
+## Downloads
+
+| Component | Platform | Installer |
+| --- | --- | --- |
+| **Server 2.0.73** | Debian 12/13 or Ubuntu 24.04 · x64 and ARM64 | [Universal .run](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.73/MSKVpn-Server-2.0.73.run) |
+| **Android 0.6.33** | Android 8.0 or later · ARM64 and x86-64 | [APK](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.73/MSKVpn-0.6.33.apk) |
+| **Desktop 0.1.22** | Windows 10 or later · x64 and ARM64 | [EXE installer](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.73/MSKVpn-Desktop-0.1.22-Windows-Setup.exe) |
+| **Desktop 0.1.22** | Debian and Ubuntu | [DEB x64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.73/mskvpn-desktop_0.1.22_amd64.deb) · [DEB ARM64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.73/mskvpn-desktop_0.1.22_arm64.deb) |
+
+Check the [SHA-256 sums](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.73/SHA256SUMS.txt) before running a package. The [client guide](docs/clients.en.md) covers signatures, supported platforms and signed ZIP bundles for administrators. To connect, you need your own server or an invitation from a network administrator.
+
+## What you can manage
+
+| [Device access](docs/guide.en.md) | [Private networks](docs/matrix.en.png) |
+| --- | --- |
+| [![Subscriptions and quotas](docs/subscriptions.en.png)](docs/subscriptions.en.png) | [![Access matrix by service](docs/matrix.en.png)](docs/matrix.en.png) |
+| Disable a lost device, change a quota or transfer a subscription. See whether a device is online independently of its subscription status. | Allow laptop `atlas` to reach server `docs` on TCP 443. Other ports and new connections in the opposite direction stay closed unless another rule allows them. |
+
+| [Routing](docs/routes.en.png) | [Monitoring](docs/monitoring.en.png) |
+| --- | --- |
+| [![Domain and network rules](docs/routes.en.png)](docs/routes.en.png) | [![Server resources and traffic](docs/monitoring.en.png)](docs/monitoring.en.png) |
+| Choose an exit by domain, IP, GeoIP or GeoSite. Test a route on one subscription before applying it across the network. | Compare traffic with CPU usage over the same interval. Check the AWG link and internet connectivity separately for each node. |
+
+## First connection
+
+**[Install MSKVpn Server in 10 steps](docs/install.en.md)** · [Upgrade an existing server](docs/install.en.md#upgrade)
+
+[![Choose the installer language. Press 2 for English.](docs/install-language.png)](docs/install.en.md#installation)
+
+1. [Check requirements and ports](docs/install.en.md#preparation), [download and verify the package](docs/install.en.md#download) and [start setup](docs/install.en.md#installation).
+2. Press **2** and **Enter** for English. At the domain prompt, press **Enter** for local access over SSH or enter a domain for HTTPS. Save the entire console URL and the initial administrator password. The password appears only once.
+
+3. [Sign in](docs/install.en.md#first-sign-in), [verify both services](docs/install.en.md#verification) and open **Subscriptions → Issue QR**. Create a separate invitation for each device.
+4. Scan the QR code on Android or select the saved PNG on Windows or Linux. Select **Connect VPN**, load a website and check that the console shows **Online** and the traffic counter increases.
+
+[Administrator guide and troubleshooting](docs/guide.en.md) · [Third-party projects on GitHub](docs/components.en.md)
+
+## Feedback
+
+When reporting a problem in [Issues](https://github.com/iotdev-dev/MSKVpn/issues), include the version, OS, architecture, steps and expected result. Remove QR codes, profiles, keys, real addresses and the full console URL.
+
+## Terms
+
+MSKVpn is available [for non-commercial use only](LICENSE.en.md). Proprietary source code is closed. This repository contains documentation and demo images. Download installers and update bundles from [Releases](https://github.com/iotdev-dev/MSKVpn/releases).
+
+[Third-party components](docs/components.en.md) retain their own licenses. [Download notices](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.73/THIRD-PARTY-NOTICES.zip).
+
+Copyright © 2026 iotdev.dev · MSKVpn
