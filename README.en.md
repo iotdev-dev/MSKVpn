@@ -1,12 +1,14 @@
-[Русский](README.md) · **English** · [Changelog](CHANGELOG.en.md) · [Documentation](docs/README.en.md)
+[Русский](README.md) · **English** · [Changelog](CHANGELOG.en.md) · [Documentation](docs/README.en.md) · [Compare VPNs](docs/compare.en.md)
 
 ![MSKVpn for Android, Windows and Linux](docs/cover.en.png)
 
-# MSKVpn
+# MSKVpn — a self-hosted VPN server with AmneziaWG and a web UI
 
 **[Download 2.0.73](https://github.com/iotdev-dev/MSKVpn/releases/tag/v2.0.73)** · [Install the server](docs/install.en.md) · [Connect a device](docs/clients.en.md) · [Gallery](docs/gallery.en.md) · [Download the English demo](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.73/MSKVpn-Demo-2.0.73-EN.html)
 
-Run a VPN on your own Linux server. Create a subscription for each device in the web console, set an expiry date and traffic allowance, then share a QR invitation. Start with a single server and add regional nodes when you need more exits.
+Run MSKVpn on your own Debian or Ubuntu VPS. Set an expiry date and traffic quota for each device in the web console, then send a QR invitation. MSKVpn apps are available for Android, Windows and Linux.
+
+Start with one server and let a laptop reach your home portal on TCP port 443. Add regional nodes when you want to route selected sites through different exits by domain or IP address.
 
 **New in 2.0.73** · Choose English or Russian independently in the server setup wizard, console and client apps. Desktop 0.1.22 keeps the VPN connected when you close the window. [See what changed and how to upgrade](CHANGELOG.en.md).
 
@@ -27,17 +29,17 @@ Check the [SHA-256 sums](https://github.com/iotdev-dev/MSKVpn/releases/download/
 
 ## What you can manage
 
-| [Device access](docs/guide.en.md) | [Private networks](docs/matrix.en.png) |
+| [QR invitations and data caps](docs/guide.en.md#2-create-a-subscription) | [Private network access by port](docs/guide.en.md#6-allow-access-to-one-service-on-a-private-network) |
 | --- | --- |
 | [![Subscriptions and quotas](docs/subscriptions.en.png)](docs/subscriptions.en.png) | [![Access matrix by service](docs/matrix.en.png)](docs/matrix.en.png) |
 | Disable a lost device, change a quota or transfer a subscription. See whether a device is online independently of its subscription status. | Allow laptop `atlas` to reach server `docs` on TCP 443. Other ports and new connections in the opposite direction stay closed unless another rule allows them. |
 
-| [Routing](docs/routes.en.png) | [Monitoring](docs/monitoring.en.png) |
+| [Domain and IP routing](docs/guide.en.md#5-choose-an-exit-for-a-website) | [Check connections and traffic](docs/guide.en.md#4-check-that-traffic-is-flowing) |
 | --- | --- |
 | [![Domain and network rules](docs/routes.en.png)](docs/routes.en.png) | [![Server resources and traffic](docs/monitoring.en.png)](docs/monitoring.en.png) |
 | Choose an exit by domain, IP, GeoIP or GeoSite. Test a route on one subscription before applying it across the network. | Compare traffic with CPU usage over the same interval. Check the AWG link and internet connectivity separately for each node. |
 
-## First connection
+## Install the VPN server on Debian or Ubuntu
 
 **[Install MSKVpn Server in 10 steps](docs/install.en.md)** · [Upgrade an existing server](docs/install.en.md#upgrade)
 
@@ -45,11 +47,26 @@ Check the [SHA-256 sums](https://github.com/iotdev-dev/MSKVpn/releases/download/
 
 1. [Check requirements and ports](docs/install.en.md#preparation), [download and verify the package](docs/install.en.md#download) and [start setup](docs/install.en.md#installation).
 2. Press **2** and **Enter** for English. At the domain prompt, press **Enter** for local access over SSH or enter a domain for HTTPS. Save the entire console URL and the initial administrator password. The password appears only once.
-
 3. [Sign in](docs/install.en.md#first-sign-in), [verify both services](docs/install.en.md#verification) and open **Subscriptions → Issue QR**. Create a separate invitation for each device.
 4. Scan the QR code on Android or select the saved PNG on Windows or Linux. Select **Connect VPN**, load a website and check that the console shows **Online** and the traffic counter increases.
 
 [Administrator guide and troubleshooting](docs/guide.en.md) · [Third-party projects on GitHub](docs/components.en.md)
+
+## Choosing a self-hosted VPN
+
+If you use [wg-easy](docs/compare.en.md#mskvpn-vs-wg-easy) or [AmneziaVPN](docs/compare.en.md#mskvpn-vs-amneziavpn), check how users receive access and where you manage routes. Our [comparison of MSKVpn and six alternatives](docs/compare.en.md) also covers awg-easy, 3X-UI, Lamnezia and NetBird.
+
+### Can I use one QR code for a phone and a laptop?
+
+Create a [separate subscription for each device](docs/guide.en.md#2-create-a-subscription). You can then revoke a lost phone while keeping the laptop connected. QR validity sets the time available for activation. For instance, the code can expire in 10 minutes while the subscription lasts 30 days with a 30 GiB data cap.
+
+### How do I route just one website through another country?
+
+Add a node in that country and [create a domain rule for the subscription](docs/guide.en.md#5-choose-an-exit-for-a-website). Select a region if you want a backup exit. If you pin the rule to one node and it goes offline, the gateway blocks traffic matching that rule.
+
+### How do I restrict a device to one service on my home network?
+
+In the [access matrix](docs/guide.en.md#6-allow-access-to-one-service-on-a-private-network), choose the source device, destination, protocol and port. For example, allow a laptop to use HTTPS on TCP port 443. Review permissions in other groups and check the destination firewall.
 
 ## Feedback
 
