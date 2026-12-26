@@ -14,6 +14,7 @@
 | Give a guest 30 days of access with a 30 GiB cap | [QR validity and data quotas](guide.en.md#2-create-a-subscription) |
 | Route a website through another VPN server | [Domain rules for one device](guide.en.md#5-choose-an-exit-for-a-website) |
 | Open a single port on a home server | [Access matrix and TCP port 443 example](guide.en.md#6-allow-access-to-one-service-on-a-private-network) |
+| See what the administrator and external services receive | [Privacy and code review](../PRIVACY.en.md) |
 | Look up third-party projects and licenses | [Server](components.en.md) · [Clients](client-components.en.md) |
 
 [Releases](https://github.com/iotdev-dev/MSKVpn/releases) · [Terms of use](../LICENSE.en.md)
