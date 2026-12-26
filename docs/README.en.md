@@ -1,16 +1,19 @@
 [Русский](README.md) · **English** · [Home](../README.en.md) · [Changelog](../CHANGELOG.en.md)
 
-# MSKVpn documentation
+# MSKVpn documentation for server setup, client apps and access control
 
 **Server 2.0.73** · Android 0.6.33 · Windows and Linux 0.1.22
 
 | Task | Guide |
 | --- | --- |
+| Choose a self-hosted VPN | [MSKVpn vs six alternatives](compare.en.md) |
 | Explore the console without installing a server | [Gallery and demo](gallery.en.md) |
 | Set up or upgrade a server | [Server installation and backup](install.en.md) |
 | Connect a phone or computer | [Clients and updates](clients.en.md) |
 | Issue a QR invitation, choose routes and manage device permissions | [Administrator guide](guide.en.md) |
+| Give a guest 30 days of access with a 30 GiB cap | [QR validity and data quotas](guide.en.md#2-create-a-subscription) |
+| Route a website through another VPN server | [Domain rules for one device](guide.en.md#5-choose-an-exit-for-a-website) |
+| Open a single port on a home server | [Access matrix and TCP port 443 example](guide.en.md#6-allow-access-to-one-service-on-a-private-network) |
 | Look up third-party projects and licenses | [Server](components.en.md) · [Clients](client-components.en.md) |
 
 [Releases](https://github.com/iotdev-dev/MSKVpn/releases) · [Terms of use](../LICENSE.en.md)
-
