@@ -1,4 +1,4 @@
-[Русский](README.md) · **English** · [Changelog](CHANGELOG.en.md) · [Documentation](docs/README.en.md) · [Compare VPNs](docs/compare.en.md)
+[Русский](README.md) · **English** · [Changelog](CHANGELOG.en.md) · [Documentation](docs/README.en.md) · [Compare VPNs](docs/compare.en.md) · [Privacy](PRIVACY.en.md)
 
 ![MSKVpn for Android, Windows and Linux](docs/cover.en.png)
 
@@ -9,6 +9,8 @@
 Run MSKVpn on your own Debian or Ubuntu VPS. Set an expiry date and traffic quota for each device in the web console, then send a QR invitation. MSKVpn apps are available for Android, Windows and Linux.
 
 Start with one server and let a laptop reach your home portal on TCP port 443. Add regional nodes when you want to route selected sites through different exits by domain or IP address.
+
+**[Privacy and access](PRIVACY.en.md)** · Installing MSKVpn does not give the developer access to your network. Our targeted source code review found no evidence of backdoors, hidden remote control or automatic reporting of telemetry, logs or usage statistics to the developer or other organizations. [What administrators see](PRIVACY.en.md#what-the-vpn-administrator-can-see) · [External requests](PRIVACY.en.md#when-mskvpn-contacts-external-services) · [Review scope](PRIVACY.en.md#what-we-checked)
 
 **New in 2.0.73** · Choose English or Russian independently in the server setup wizard, console and client apps. Desktop 0.1.22 keeps the VPN connected when you close the window. [See what changed and how to upgrade](CHANGELOG.en.md).
 
