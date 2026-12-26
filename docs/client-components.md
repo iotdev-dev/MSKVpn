@@ -1,8 +1,10 @@
+**Русский** · [English](client-components.en.md)
+
 # Сторонние компоненты клиентов MSKVpn
 
-[Главная](../README.md) · Android 0.6.32 · Desktop 0.1.20 для Windows и Linux
+[Главная](../README.md) · [Установка клиентов](clients.md) · [Компоненты сервера](components.md) · [Лицензии и уведомления (ZIP)](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.73/THIRD-PARTY-NOTICES.zip)
 
-Здесь собраны ссылки на репозитории сторонних проектов. Версии относятся к комплекту MSKVpn Server 2.0.72. В колонке «Версия» для отдельных сборок указан короткий идентификатор коммита. Ссылки ведут на страницы проектов, где текущий выпуск может быть новее.
+В выпуск MSKVpn Server 2.0.73 входят **Android 0.6.33** (код версии 42) и **Desktop 0.1.22** для Windows и Linux. В колонке «Версия» для отдельных сборок указан короткий идентификатор коммита. Ссылки ведут на страницы проектов, где текущий выпуск может быть новее.
 
 ## Общие компоненты
 
@@ -39,7 +41,8 @@
 | Windows | [Wintun](https://github.com/WireGuard/wintun) · [Wintun Go](https://git.zx2c4.com/wintun-go/) | Go-модуль `0fa3db229ce2` | Виртуальный сетевой адаптер и доступ к нему из Go |
 | Windows | [Tailscale WF](https://github.com/tailscale/wf) · [netipx](https://github.com/go4org/netipx) | `6fbb0a674ee6` · `7e7bdc8411bf` | Windows Filtering Platform и работа с IP-адресами |
 | Windows | [NSIS](https://github.com/nsis-dev/nsis) | — | Установщик |
-| Linux | [godbus/dbus](https://github.com/godbus/dbus) | 5.0.6 | Взаимодействие с D-Bus |
+| Linux | [fyne.io/systray](https://github.com/fyne-io/systray) | 1.12.2 | Значок и меню в системном трее |
+| Linux | [godbus/dbus](https://github.com/godbus/dbus) | 5.1.0 | Взаимодействие с D-Bus |
 
 Для готовой библиотеки `wintun.dll` действуют [условия поставки Wintun](https://www.wintun.net/). Текст этих условий входит в установочный комплект Windows.
 
@@ -50,4 +53,4 @@
 - Android использует [x/exp](https://github.com/golang/exp) `9bf2ced13842` и [x/time](https://github.com/golang/time) 0.15.0.
 - Desktop использует [x/exp и x/exp/shiny](https://github.com/golang/exp) `7e4ce0ab07d0` и [x/xerrors](https://github.com/golang/xerrors) `5ec99f83aff1`.
 
-Права на перечисленные проекты сохраняются за их авторами. Условия использования каждого компонента приведены в его лицензии и сопроводительных уведомлениях.
+[Условия MSKVpn](../LICENSE.md) распространяются на собственные компоненты проекта. Права на перечисленные сторонние проекты сохраняются за их авторами. Условия использования каждого компонента приведены в его лицензии и [сопроводительных уведомлениях](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.73/THIRD-PARTY-NOTICES.zip).

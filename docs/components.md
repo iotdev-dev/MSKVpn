@@ -1,8 +1,10 @@
+**Русский** · [English](components.en.md)
+
 # Сторонние компоненты MSKVpn
 
-[На главную](../README.md) · [Клиенты Android, Windows и Linux](client-components.md) · [Лицензии и уведомления (ZIP)](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.72/THIRD-PARTY-NOTICES.zip)
+[На главную](../README.md) · [Руководство](guide.md) · [Клиенты Android, Windows и Linux](client-components.md) · [Лицензии и уведомления (ZIP)](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.73/THIRD-PARTY-NOTICES.zip)
 
-Здесь указаны версии для **MSKVpn Server 2.0.72**. Ссылки ведут в репозитории авторов или каталог модулей Go. Для сборок без номера релиза указан короткий идентификатор коммита. Версии библиотек в [клиентах](client-components.md) могут отличаться.
+Версии относятся к **MSKVpn Server 2.0.73**. Ссылки ведут в репозитории авторов или каталог модулей Go. Для сборок без номера релиза указан короткий идентификатор коммита. Версии библиотек в [клиентах](client-components.md) могут отличаться.
 
 ## Сервер и сетевые протоколы
 
@@ -28,14 +30,13 @@
 | [Lucide React](https://github.com/lucide-icons/lucide) 1.31.0 | Значки интерфейса |
 | [Zod](https://github.com/colinhacks/zod) 3.25.76 | Проверка структуры данных страницы |
 
-## Другие зависимости
+## Другие зависимости сервера
 
-- **Среда выполнения** — [Go](https://github.com/golang/go) и модули [x/crypto](https://github.com/golang/crypto), [x/net](https://github.com/golang/net), [x/sys](https://github.com/golang/sys), [x/text](https://github.com/golang/text), [x/exp](https://github.com/golang/exp).
+- **Среда выполнения** — [Go](https://github.com/golang/go) 1.26.11 и модули [x/crypto](https://github.com/golang/crypto), [x/net](https://github.com/golang/net), [x/sys](https://github.com/golang/sys), [x/text](https://github.com/golang/text), [x/exp](https://github.com/golang/exp).
 - **Сжатие** — [Brotli](https://github.com/andybalholm/brotli) и [klauspost/compress](https://github.com/klauspost/compress).
 - **Работа с данными** — [Go YAML](https://github.com/yaml/go-yaml), [Google UUID](https://github.com/google/uuid), [go-humanize](https://github.com/dustin/go-humanize), [bigfft](https://github.com/remyoudompheng/bigfft), [libc](https://pkg.go.dev/modernc.org/libc), [mathutil](https://pkg.go.dev/modernc.org/mathutil) и [memory](https://pkg.go.dev/modernc.org/memory).
 - **Вспомогательные библиотеки** — [Objx](https://github.com/stretchr/objx) и [Testify](https://github.com/stretchr/testify).
 
 ## Лицензии
 
-[Условия MSKVpn](../LICENSE.md) распространяются на собственные компоненты проекта. У сторонних программ, данных и библиотек сохраняются их лицензии. В архиве [THIRD-PARTY-NOTICES.zip](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.72/THIRD-PARTY-NOTICES.zip) тексты сгруппированы по папкам `server` и `clients`. Изменения в AmneziaWG Android перечислены в [описании клиентских компонентов](client-components.md).
-
+[Условия MSKVpn](../LICENSE.md) распространяются на собственные компоненты проекта. У сторонних программ, данных и библиотек сохраняются их лицензии. Тексты лицензий и уведомления авторов доступны в архиве [THIRD-PARTY-NOTICES.zip](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.73/THIRD-PARTY-NOTICES.zip). Изменения в AmneziaWG Android перечислены в [описании клиентских компонентов](client-components.md).
