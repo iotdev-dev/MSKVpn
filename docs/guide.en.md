@@ -4,7 +4,7 @@
 
 # Give a device access and verify its connection
 
-This guide covers MSKVpn Server 2.0.73. You can connect your first device with just the central server. Add regional nodes later if you need other internet exits.
+This guide covers MSKVpn Server 2.0.74 Standard. You can connect your first device with just the central server. Add regional nodes later if you need other internet exits.
 
 **Each subscription is linked to one device.** If someone uses a phone and a laptop, create two subscriptions. That way, you can disable a lost phone while keeping the laptop connected.
 
@@ -48,10 +48,12 @@ Download and install the [client for your platform](clients.en.md).
 
 | Client | What to do |
 | --- | --- |
-| Android 0.6.33 | On the **QR activation** screen, tap **Scan QR code**. If the image is already on your phone, tap **Select QR image**. Allow Android to set up the VPN connection when prompted. |
-| Windows or Linux, Desktop 0.1.22 | Save the original PNG from the console. On the **Add a subscription** screen in the installed client, click **Select PNG or JSON** and choose that file. |
+| Android 0.6.34 | On the **QR activation** screen, tap **Scan QR code**. If the image is already on your phone, tap **Select QR image**. Allow Android to set up the VPN connection when prompted. |
+| Windows or Linux, Desktop 0.1.23 | Save the original PNG from the console. On the **Add a subscription** screen in the installed client, click **Select PNG or JSON** and choose that file. |
+| [Linux Console](console.en.md) | Open the local panel via SSH and import the PNG for a separate subscription. |
+| [UCG Fiber or Ultra](ucg.en.md) | Issue the QR when the wizard requests the file. After activation, create a UniFi policy for one device. |
 
-If the tunnel is still off after activation, select **Connect VPN**. On the device, open a website that should use the VPN.
+On Android, Windows and Linux, if the tunnel is still off after activation, select **Connect VPN**. On the device, open a website that should use the VPN.
 
 ## 4. Check that traffic is flowing
 

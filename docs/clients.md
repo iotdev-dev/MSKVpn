@@ -6,21 +6,25 @@
 
 ## Выбор и проверка файла
 
-Скачайте установщик для своей системы из [релиза v2.0.73](https://github.com/iotdev-dev/MSKVpn/releases/tag/v2.0.73). Администраторам для раздачи обновлений через консоль понадобятся [подписанные ZIP](#для-администратора).
+Скачайте установщик для своей системы из [релиза v2.0.74](https://github.com/iotdev-dev/MSKVpn/releases/tag/v2.0.74). Администраторам для раздачи обновлений через консоль понадобятся [подписанные ZIP](#для-администратора).
 
 | Устройство | Файл для установки |
 | --- | --- |
-| Android 8.0 и новее, ARM64 или x86-64 | [APK 0.6.33 · сборка 42](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.73/MSKVpn-0.6.33.apk) |
-| Windows 10 и новее, x64 или ARM64 | [Единый EXE 0.1.22](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.73/MSKVpn-Desktop-0.1.22-Windows-Setup.exe) |
-| Debian или Ubuntu, x64 | [DEB 0.1.22 · amd64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.73/mskvpn-desktop_0.1.22_amd64.deb) |
-| Debian или Ubuntu, ARM64 | [DEB 0.1.22 · arm64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.73/mskvpn-desktop_0.1.22_arm64.deb) |
+| Android 8.0 и новее, ARM64 или x86-64 | [APK 0.6.34 · сборка 43](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.74/MSKVpn-0.6.34.apk) |
+| Windows 10 и новее, x64 или ARM64 | [Единый EXE 0.1.23](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.74/MSKVpn-Desktop-0.1.23-Windows-Setup.exe) |
+| Debian или Ubuntu, x64 | [DEB 0.1.23 · amd64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.74/mskvpn-desktop_0.1.23_amd64.deb) |
+| Debian или Ubuntu, ARM64 | [DEB 0.1.23 · arm64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.74/mskvpn-desktop_0.1.23_arm64.deb) |
+| [Linux Console](console.md) · systemd, TUN | [DEB x64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.74/mskvpn-console_0.1.23_amd64.deb) · [DEB ARM64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.74/mskvpn-console_0.1.23_arm64.deb) |
+| [UniFi UCG Fiber / UCG Ultra](ucg.md) | [Установка](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.74/MSKVpn-UCG-WAN-1.2.4-Install-RU.zip) · [С 1.2.3](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.74/MSKVpn-UCG-WAN-1.2.4-Upgrade-RU.zip) |
 
-Сохраните [SHA256SUMS.txt](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.73/SHA256SUMS.txt) в ту же папку. Перед запуском проверьте полную сумму SHA-256. При несовпадении остановитесь и скачайте пакет повторно. Список из того же релиза помогает выявить ошибку загрузки. Для независимой проверки происхождения нужна сумма из доверенного источника.
+**Выбор клиента.** На Linux с графической оболочкой используйте Desktop, на отдельном хосте без графики — Console. Пакеты конфликтуют. Для UniFi используйте только архивы UCG WAN. Проверены только UCG Fiber и UCG Ultra A678 с UniFi OS 6.0.19 и Network 11.1.65.
+
+Сохраните [SHA256SUMS.txt](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.74/SHA256SUMS.txt) в ту же папку. Перед запуском проверьте полную сумму SHA-256. При несовпадении остановитесь и скачайте пакет повторно. Список из того же релиза помогает выявить ошибку загрузки. Для независимой проверки происхождения нужна сумма из доверенного источника.
 
 В Windows откройте PowerShell в папке загрузки. Сравните значение `Hash` со строкой своего файла в списке. Если скачали APK на компьютер, подставьте его имя вместо имени EXE.
 
 ~~~powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath .\MSKVpn-Desktop-0.1.22-Windows-Setup.exe
+Get-FileHash -Algorithm SHA256 -LiteralPath .\MSKVpn-Desktop-0.1.23-Windows-Setup.exe
 ~~~
 
 В Linux проверьте все скачанные файлы одной командой из той же папки. В выводе должна быть строка `OK` для каждого нужного файла. Параметр `--ignore-missing` пропускает отсутствующие файлы.
@@ -33,16 +37,16 @@ LC_ALL=C sha256sum --check --ignore-missing SHA256SUMS.txt
 
 В режиме **Автоматически** клиент выбирает русский для русской локали, английский для остальных. Сменить язык можно отдельно для каждого приложения. Настройки установщика, консоли и клиентов независимы.
 
-- **Android.** Нажмите **Язык** на главном экране и выберите **Автоматически**, **Русский** или **English**.
-- **Windows и Linux.** При первом запуске найдите блок **Язык** на экране добавления подписки. После активации откройте **Настройки → Язык**.
+- **Android, Windows и Linux Desktop.** Откройте **Настройки → Приложение → Язык**. На Android выберите автоматический режим, русский или английский.
+- **Linux Console.** В локальной панели откройте **Настройки → Язык**.
 
-## Android 0.6.33
+## Android 0.6.34
 
 1. Откройте APK на телефоне и подтвердите установку.
 2. В приложении откройте **Активация по QR → Сканировать QR**. Если код хранится на телефоне, нажмите **Выбрать изображение QR** и укажите сохранённый PNG.
 3. Подтвердите системный запрос Android на создание VPN-подключения. Нажмите **Подключить VPN**, если туннель ещё выключен.
 
-Сборка 42 подписана сертификатом `CN=AWG Access Test`. Если Android сообщает о несовместимой подписи, сначала уточните у администратора, как сохранить доступ. После удаления приложения может понадобиться повторная привязка.
+Сборка 43 подписана сертификатом `CN=AWG Access Test`. Если Android сообщает о несовместимой подписи, сначала уточните у администратора, как сохранить доступ. После удаления приложения может понадобиться повторная привязка.
 
 ## Windows 10 и новее
 
@@ -58,20 +62,20 @@ LC_ALL=C sha256sum --check --ignore-missing SHA256SUMS.txt
 Для `amd64`
 
 ~~~sh
-sudo apt install ./mskvpn-desktop_0.1.22_amd64.deb
+sudo apt install ./mskvpn-desktop_0.1.23_amd64.deb
 ~~~
 
 Для `arm64`
 
 ~~~sh
-sudo apt install ./mskvpn-desktop_0.1.22_arm64.deb
+sudo apt install ./mskvpn-desktop_0.1.23_arm64.deb
 ~~~
 
 Запустите MSKVpn из меню приложений от обычного пользователя. Подтвердите запуск сетевой службы через Polkit. Нажмите **Выбрать PNG или JSON**, укажите исходный PNG с QR-кодом и нажмите **Подключить VPN**.
 
 ## Что происходит при закрытии окна
 
-В Desktop 0.1.22 для Windows и Linux кнопка **×** по умолчанию сворачивает приложение в системный трей. Подключённый VPN продолжает работать.
+В Desktop 0.1.23 для Windows и Linux кнопка **×** по умолчанию сворачивает приложение в системный трей. Подключённый VPN продолжает работать.
 
 - Чтобы вернуться в окно, выберите **Открыть MSKVpn** в меню значка. Также можно снова запустить MSKVpn из «Пуска» или меню приложений. Это удобно на рабочем столе Linux без видимого трея.
 - Чтобы завершить работу приложения и отключить VPN, выберите **Выйти из MSKVpn** в меню значка или настройках приложения.
@@ -87,15 +91,17 @@ sudo apt install ./mskvpn-desktop_0.1.22_arm64.deb
 
 ## Для администратора
 
-Обновите [центр до 2.0.73](install.md#обновление). Для встроенной раздачи используйте исходные ZIP с манифестом и двумя подписями. Не распаковывайте и не перепаковывайте архивы перед загрузкой.
+Обновите [центр до 2.0.74](install.md#обновление). Для встроенной раздачи используйте исходные ZIP с манифестом и двумя подписями. Не распаковывайте и не перепаковывайте архивы перед загрузкой.
+
+Для UCG используйте отдельный [мастер обновления](ucg.md#p6). Для Linux Console скачайте [свой DEB](console.md). Снимки панели ниже показывают пример с предыдущими номерами версий. При публикации ориентируйтесь на таблицу.
 
 | Канал | Пакет обновления |
 | --- | --- |
-| Android | [0.6.33 · сборка 42](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.73/mskvpn-0.6.33-android.zip) |
-| Windows | [0.1.22 · x64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.73/mskvpn-0.1.22-windows-amd64.zip) · [0.1.22 · ARM64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.73/mskvpn-0.1.22-windows-arm64.zip) |
-| Linux | [0.1.22 · x64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.73/mskvpn-0.1.22-linux-amd64.zip) · [0.1.22 · ARM64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.73/mskvpn-0.1.22-linux-arm64.zip) |
+| Android | [0.6.34 · сборка 43](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.74/mskvpn-0.6.34-android.zip) |
+| Windows | [0.1.23 · x64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.74/mskvpn-0.1.23-windows-amd64.zip) · [0.1.23 · ARM64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.74/mskvpn-0.1.23-windows-arm64.zip) |
+| Linux | [0.1.23 · x64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.74/mskvpn-0.1.23-linux-amd64.zip) · [0.1.23 · ARM64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.74/mskvpn-0.1.23-linux-arm64.zip) |
 
-**Клиенты → Версии Android.** Нажмите **Выбрать ZIP → Загрузить версию**. Сверьте код сборки **42** и нажмите **Опубликовать**, если версия ещё не активна.
+**Клиенты → Версии Android.** Нажмите **Выбрать ZIP → Загрузить версию**. Сверьте код сборки **43** и нажмите **Опубликовать**, если версия ещё не активна.
 
 [![Публикация обновления Android](android.png)](android.png)
 
@@ -105,4 +111,4 @@ sudo apt install ./mskvpn-desktop_0.1.22_arm64.deb
 
 При встроенном обновлении манифест проверяется с помощью Ed25519 и ML-DSA-65. При ручной установке отдельного APK, EXE или DEB эта проверка не выполняется.
 
-[Компоненты клиентов](client-components.md) · [Компоненты сервера](components.md) · [Условия использования](../LICENSE.md) · [Уведомления авторов](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.73/THIRD-PARTY-NOTICES.zip)
+[Компоненты клиентов](client-components.md) · [Компоненты сервера](components.md) · [Условия использования](../LICENSE.md) · [Уведомления авторов](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.74/THIRD-PARTY-NOTICES.zip)

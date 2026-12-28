@@ -2,9 +2,9 @@
 
 # Сторонние компоненты MSKVpn
 
-[На главную](../README.md) · [Руководство](guide.md) · [Клиенты Android, Windows и Linux](client-components.md) · [Лицензии и уведомления (ZIP)](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.73/THIRD-PARTY-NOTICES.zip)
+[На главную](../README.md) · [Руководство](guide.md) · [Клиенты Android, Windows и Linux](client-components.md) · [Лицензии и уведомления (ZIP)](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.74/THIRD-PARTY-NOTICES.zip)
 
-Версии относятся к **MSKVpn Server 2.0.73**. Ссылки ведут в репозитории авторов или каталог модулей Go. Для сборок без номера релиза указан короткий идентификатор коммита. Версии библиотек в [клиентах](client-components.md) могут отличаться.
+Версии относятся к **MSKVpn Server 2.0.74**. Ссылки ведут в репозитории авторов или каталог модулей Go. Для сборок без номера релиза указан короткий идентификатор коммита. Версии библиотек в [клиентах](client-components.md) могут отличаться.
 
 ## Сервер и сетевые протоколы
 
@@ -39,4 +39,4 @@
 
 ## Лицензии
 
-[Условия MSKVpn](../LICENSE.md) распространяются на собственные компоненты проекта. У сторонних программ, данных и библиотек сохраняются их лицензии. Тексты лицензий и уведомления авторов доступны в архиве [THIRD-PARTY-NOTICES.zip](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.73/THIRD-PARTY-NOTICES.zip). Изменения в AmneziaWG Android перечислены в [описании клиентских компонентов](client-components.md).
+[Условия MSKVpn](../LICENSE.md) распространяются на собственные компоненты проекта. У сторонних программ, данных и библиотек сохраняются их лицензии. Тексты лицензий и уведомления авторов доступны в архиве [THIRD-PARTY-NOTICES.zip](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.74/THIRD-PARTY-NOTICES.zip). Изменения в AmneziaWG Android перечислены в [описании клиентских компонентов](client-components.md).

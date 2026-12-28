@@ -2,9 +2,9 @@
 
 # Third-party components in MSKVpn
 
-[Home](../README.en.md) · [Administrator guide](guide.en.md) · [Android, Windows and Linux clients](client-components.en.md) · [Licences and notices (ZIP)](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.73/THIRD-PARTY-NOTICES.zip)
+[Home](../README.en.md) · [Administrator guide](guide.en.md) · [Android, Windows and Linux clients](client-components.en.md) · [Licences and notices (ZIP)](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.74/THIRD-PARTY-NOTICES.zip)
 
-The versions below apply to **MSKVpn Server 2.0.73**. Links lead to the authors’ repositories or the Go module directory. Short commit IDs identify builds without a release number. [Client applications](client-components.en.md) may use different versions of these libraries.
+The versions below apply to **MSKVpn Server 2.0.74**. Links lead to the authors’ repositories or the Go module directory. Short commit IDs identify builds without a release number. [Client applications](client-components.en.md) may use different versions of these libraries.
 
 ## Server and network protocols
 
@@ -39,4 +39,4 @@ The versions below apply to **MSKVpn Server 2.0.73**. Links lead to the authors�
 
 ## Licences
 
-The [MSKVpn licence](../LICENSE.en.md) covers the project’s own components. Third-party software, data and libraries retain their respective licences. Download [THIRD-PARTY-NOTICES.zip](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.73/THIRD-PARTY-NOTICES.zip) for the licence texts and copyright notices. The [client component list](client-components.en.md) describes changes to AmneziaWG Android.
+The [MSKVpn licence](../LICENSE.en.md) covers the project’s own components. Third-party software, data and libraries retain their respective licences. Download [THIRD-PARTY-NOTICES.zip](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.74/THIRD-PARTY-NOTICES.zip) for the licence texts and copyright notices. The [client component list](client-components.en.md) describes changes to AmneziaWG Android.
