@@ -15,9 +15,9 @@ Download the installer for your system from [release v2.0.74](https://github.com
 | Debian or Ubuntu, x64 | [DEB 0.1.23 · amd64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.74/mskvpn-desktop_0.1.23_amd64.deb) |
 | Debian or Ubuntu, ARM64 | [DEB 0.1.23 · arm64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.74/mskvpn-desktop_0.1.23_arm64.deb) |
 | [Linux Console](console.en.md) · systemd, TUN | [DEB x64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.74/mskvpn-console_0.1.23_amd64.deb) · [DEB ARM64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.74/mskvpn-console_0.1.23_arm64.deb) |
-| [UniFi UCG Fiber / UCG Ultra](ucg.en.md) | [Install](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.74/MSKVpn-UCG-WAN-1.2.4-Install-RU.zip) · [From 1.2.3](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.74/MSKVpn-UCG-WAN-1.2.4-Upgrade-RU.zip) |
+| [UniFi UCG Fiber / UCG Ultra](ucg.en.md) | [Install](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.74/MSKVpn-UCG-WAN-1.2.4-Install-RU.zip) |
 
-**Choose a client.** Use Desktop on a graphical Linux system or Console on a dedicated headless host. The packages conflict. For UniFi, use only the UCG WAN bundles. Testing covered only UCG Fiber and UCG Ultra A678 running UniFi OS 6.0.19 and Network 11.1.65.
+**Choose a client.** Use Desktop on a graphical Linux system or Console on a dedicated headless host. The packages conflict. For UniFi, use the UCG WAN 1.2.4 Install-RU package. Testing covered only UCG Fiber and UCG Ultra A678 running UniFi OS 6.0.19 and Network 11.1.65.
 
 Save [SHA256SUMS.txt](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.74/SHA256SUMS.txt) in the same folder. Check the complete SHA-256 digest before installation. If it differs, stop and download the file again. A checksum from the same release helps detect a corrupted download. To verify the origin independently, obtain the digest from a trusted source.
 
@@ -94,7 +94,7 @@ If your administrator has published an update, connect to the VPN and click **Ch
 
 [Upgrade the central server to 2.0.74](install.en.md#upgrade). For in-app updates, upload the original ZIP files containing the manifest and both signatures. Keep each archive intact.
 
-Use the dedicated [upgrade wizard](ucg.en.md#p6) for UCG and a [separate DEB](console.en.md) for Linux Console. The screenshots below show earlier example versions. Use the table for the current files.
+For UCG, follow the [initial setup guide](ucg.en.md#p2). For Linux Console, download the [separate DEB](console.en.md). The screenshots below show earlier example versions. Use the table for the current files.
 
 | Channel | Update bundle |
 | --- | --- |

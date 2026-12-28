@@ -8,7 +8,7 @@
 
 ## Linux Console и UniFi
 
-[Linux Console](console.md) поставляется отдельным пакетом для Debian и Ubuntu. [UCG WAN 1.2.4](ucg.md) использует [AmneziaWG Go](https://github.com/amnezia-vpn/amneziawg-go), [gozxing](https://github.com/makiuchi-d/gozxing) и [miekg/dns](https://github.com/miekg/dns). В обоих ZIP для UniFi сохранена папка `licenses` с уведомлениями сторонних авторов.
+[Linux Console](console.md) поставляется отдельным пакетом для Debian и Ubuntu. [UCG WAN 1.2.4](ucg.md) использует [AmneziaWG Go](https://github.com/amnezia-vpn/amneziawg-go), [gozxing](https://github.com/makiuchi-d/gozxing) и [miekg/dns](https://github.com/miekg/dns). В архиве Install-RU для UniFi сохранена папка `licenses` с уведомлениями сторонних авторов.
 
 ## Общие компоненты
 

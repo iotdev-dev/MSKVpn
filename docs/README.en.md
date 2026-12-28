@@ -10,7 +10,7 @@
 | Explore the console without installing a server | [Gallery and demo](gallery.en.md) |
 | Set up or upgrade a server | [Server installation and backup](install.en.md) |
 | Connect a phone or computer | [Clients and updates](clients.en.md) |
-| Connect a UCG Fiber or UCG Ultra | [Setup, upgrade and recovery](ucg.en.md) · [PDF](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.74/MSKVpn-UCG-1.2.4-EN.pdf) |
+| Connect a UCG Fiber or UCG Ultra | [Setup, routing and recovery](ucg.en.md) · [PDF](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.74/MSKVpn-UCG-1.2.4-EN.pdf) |
 | Connect a headless Linux host | [Console over SSH](console.en.md) |
 | Issue a QR invitation, choose routes and manage device permissions | [Administrator guide](guide.en.md) |
 | Give a guest 30 days of access with a 30 GiB cap | [QR validity and data quotas](guide.en.md#2-create-a-subscription) |

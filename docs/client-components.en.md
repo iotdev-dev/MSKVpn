@@ -8,7 +8,7 @@ The MSKVpn Server 2.0.74 release includes **Android 0.6.34** (version code 43) a
 
 ## Linux Console and UniFi
 
-[Linux Console](console.en.md) ships as a separate Debian and Ubuntu package. [UCG WAN 1.2.4](ucg.en.md) uses [AmneziaWG Go](https://github.com/amnezia-vpn/amneziawg-go), [gozxing](https://github.com/makiuchi-d/gozxing) and [miekg/dns](https://github.com/miekg/dns). Both UniFi ZIPs include the `licenses` directory with third-party notices.
+[Linux Console](console.en.md) ships as a separate Debian and Ubuntu package. [UCG WAN 1.2.4](ucg.en.md) uses [AmneziaWG Go](https://github.com/amnezia-vpn/amneziawg-go), [gozxing](https://github.com/makiuchi-d/gozxing) and [miekg/dns](https://github.com/miekg/dns). The UniFi Install-RU ZIP includes the `licenses` directory with third-party notices.
 
 ## Shared components
 

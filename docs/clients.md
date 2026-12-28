@@ -15,9 +15,9 @@
 | Debian или Ubuntu, x64 | [DEB 0.1.23 · amd64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.74/mskvpn-desktop_0.1.23_amd64.deb) |
 | Debian или Ubuntu, ARM64 | [DEB 0.1.23 · arm64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.74/mskvpn-desktop_0.1.23_arm64.deb) |
 | [Linux Console](console.md) · systemd, TUN | [DEB x64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.74/mskvpn-console_0.1.23_amd64.deb) · [DEB ARM64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.74/mskvpn-console_0.1.23_arm64.deb) |
-| [UniFi UCG Fiber / UCG Ultra](ucg.md) | [Установка](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.74/MSKVpn-UCG-WAN-1.2.4-Install-RU.zip) · [С 1.2.3](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.74/MSKVpn-UCG-WAN-1.2.4-Upgrade-RU.zip) |
+| [UniFi UCG Fiber / UCG Ultra](ucg.md) | [Установка](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.74/MSKVpn-UCG-WAN-1.2.4-Install-RU.zip) |
 
-**Выбор клиента.** На Linux с графической оболочкой используйте Desktop, на отдельном хосте без графики — Console. Пакеты конфликтуют. Для UniFi используйте только архивы UCG WAN. Проверены только UCG Fiber и UCG Ultra A678 с UniFi OS 6.0.19 и Network 11.1.65.
+**Выбор клиента.** На Linux с графической оболочкой используйте Desktop, на отдельном хосте без графики — Console. Пакеты конфликтуют. Для UniFi используйте комплект UCG WAN 1.2.4 Install-RU. Проверены только UCG Fiber и UCG Ultra A678 с UniFi OS 6.0.19 и Network 11.1.65.
 
 Сохраните [SHA256SUMS.txt](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.74/SHA256SUMS.txt) в ту же папку. Перед запуском проверьте полную сумму SHA-256. При несовпадении остановитесь и скачайте пакет повторно. Список из того же релиза помогает выявить ошибку загрузки. Для независимой проверки происхождения нужна сумма из доверенного источника.
 
@@ -93,7 +93,7 @@ sudo apt install ./mskvpn-desktop_0.1.23_arm64.deb
 
 Обновите [центр до 2.0.74](install.md#обновление). Для встроенной раздачи используйте исходные ZIP с манифестом и двумя подписями. Не распаковывайте и не перепаковывайте архивы перед загрузкой.
 
-Для UCG используйте отдельный [мастер обновления](ucg.md#p6). Для Linux Console скачайте [свой DEB](console.md). Снимки панели ниже показывают пример с предыдущими номерами версий. При публикации ориентируйтесь на таблицу.
+Чтобы подключить UCG, следуйте [инструкции по первой установке](ucg.md#p2). Для Linux Console скачайте [свой DEB](console.md). Снимки панели ниже показывают пример с предыдущими номерами версий. При публикации ориентируйтесь на таблицу.
 
 | Канал | Пакет обновления |
 | --- | --- |
