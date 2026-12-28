@@ -14,5 +14,4 @@ Publishing installation packages and documentation does not grant a right to obt
 
 The non-commercial restriction applies only to proprietary MSKVpn components. Third-party software, libraries, drivers, fonts and data are distributed under their respective licenses. These terms do not restrict rights granted by those licenses or by applicable law.
 
-See the [component list and project links](docs/components.en.md), notices included in the packages and the [license and notice archive](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.73/THIRD-PARTY-NOTICES.zip).
-
+See the [component list and project links](docs/components.en.md), notices included in the packages and the [license and notice archive](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.74/THIRD-PARTY-NOTICES.zip).

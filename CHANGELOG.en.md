@@ -2,6 +2,26 @@
 
 # MSKVpn changelog
 
+## [2.0.74](https://github.com/iotdev-dev/MSKVpn/releases/tag/v2.0.74) · December 28, 2026
+
+### Standard server
+
+- Connected VPN clients can open their controller’s HTTPS website and sign-in page using its configured domain again. The management console still requires authentication.
+- On a fresh installation the wizard detects IPv4 and the SSH port. The public page shows an under-construction message. Replace the sample text in **Site and DNS** before publishing. The contact form and email address are hidden by default.
+- Use the same `MSKVpn-Server-2.0.74.run` for a [new installation](docs/install.en.md) or an [upgrade from 2.0.73 Standard](docs/install.en.md#upgrade). Save a backup, check the version and both signatures in the console, then confirm once. After restart, check the installed version, subscriptions and connectivity from a client.
+
+### Clients
+
+- [Android 0.6.34, build 43, and Desktop 0.1.23](docs/clients.en.md) for Windows and Linux. Select **Settings → App → Language** on Android or **Settings → Application → Language** on Desktop. Five signed ZIPs support in-app updates.
+- [Linux Console 0.1.23](docs/console.en.md) connects a dedicated headless Debian or Ubuntu host to the VPN. Manage the local web UI through an SSH tunnel. Use apt to upgrade the amd64 or arm64 package. It conflicts with Desktop on the same host.
+- [UCG WAN 1.2.4](docs/ucg.en.md) reads the controller address from the invitation and subscription, supports DNS SRV and requires public IPv4. **Install-RU** is for initial setup. **Upgrade-RU** preserves the profile when upgrading from 1.2.3 without a new QR code.
+
+### Test coverage
+
+Fresh installation and web upgrades from 2.0.73 Standard were tested on Debian 12 and 13 x64, including backups and preservation of a test subscription. ARM64 coverage was limited to startup and installation planning under QEMU. A full cycle on physical ARM64 hardware was outside the test.
+
+The upgrade from UCG 1.2.3 was tested only on **UCG Fiber and UCG Ultra (A678)** with **UniFi OS 6.0.19 and Network 11.1.65**. Checks covered WAN status, SLA and HTTPS connectivity. Initial setup was tested in the lab. Firmware changes and a full gateway reboot were outside the test.
+
 ## [2.0.73](https://github.com/iotdev-dev/MSKVpn/releases/tag/v2.0.73) · December 26, 2026
 
 **Server 2.0.73 · Android 0.6.33 (build 42) · Desktop 0.1.22**
@@ -29,4 +49,3 @@ The [English documentation](docs/README.en.md) and [Russian documentation](docs/
 ## [2.0.72](https://github.com/iotdev-dev/MSKVpn/releases/tag/v2.0.72) · December 26, 2026
 
 First public release. The server and web console support QR activation, subscriptions, private networks and routing through regional nodes. Clients are available for Android, Windows and Linux.
-
