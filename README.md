@@ -27,9 +27,9 @@
 | **Desktop 0.1.23** | Windows 10 и новее · x64 и ARM64 | [Установщик EXE](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.74/MSKVpn-Desktop-0.1.23-Windows-Setup.exe) |
 | **Desktop 0.1.23** | Debian и Ubuntu | [DEB x64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.74/mskvpn-desktop_0.1.23_amd64.deb) · [DEB ARM64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.74/mskvpn-desktop_0.1.23_arm64.deb) |
 | **[Linux Console 0.1.23](docs/console.md)** | Debian и Ubuntu без рабочего стола | [DEB x64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.74/mskvpn-console_0.1.23_amd64.deb) · [DEB ARM64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.74/mskvpn-console_0.1.23_arm64.deb) |
-| **[UCG WAN 1.2.4](docs/ucg.md)** | UCG Fiber · UCG Ultra (A678) | [Установка](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.74/MSKVpn-UCG-WAN-1.2.4-Install-RU.zip) · [С 1.2.3](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.74/MSKVpn-UCG-WAN-1.2.4-Upgrade-RU.zip) |
+| **[UCG WAN 1.2.4](docs/ucg.md)** | UCG Fiber · UCG Ultra (A678) | [Установка](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.74/MSKVpn-UCG-WAN-1.2.4-Install-RU.zip) |
 
-**UniFi.** Проверено только на UCG Fiber и UCG Ultra с UniFi OS 6.0.19 и Network 11.1.65. Для новой установки возьмите Install-RU. Для перехода с 1.2.3 возьмите Upgrade-RU. [Инструкция в PDF](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.74/MSKVpn-UCG-1.2.4-RU.pdf).
+**UniFi.** Проверено только на UCG Fiber и UCG Ultra с UniFi OS 6.0.19 и Network 11.1.65. 1.2.4 — первый публичный выпуск UCG WAN. Для установки используйте Install-RU. [Инструкция в PDF](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.74/MSKVpn-UCG-1.2.4-RU.pdf).
 
 Перед запуском сверьте [SHA-256](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.74/SHA256SUMS.txt). [Сведения о подписях и ZIP для администраторов](docs/clients.md) помогут выбрать пакет обновления. Для подключения нужен свой сервер или приглашение от администратора сети.
 
