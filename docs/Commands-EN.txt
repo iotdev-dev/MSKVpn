@@ -1,0 +1,55 @@
+MSKVpn 1.2.8   /   UniFi   /   Commands for first installation
+
+Open MSKVpn-UCG-1.2.8-Quickstart-EN.pdf. The step numbers match.
+Copy one command at a time. Some steps require actions in UniFi or MSKTerm.
+
+STEP 1. Windows PC
+Open the folder containing the downloaded ZIP. Type cmd in the File Explorer
+address bar and press Enter. If you renamed the ZIP, adjust the filename.
+
+certutil -hashfile "MSKVpn-UCG-WAN-1.2.8-Install-RU.zip" SHA256
+
+Compare all 64 characters with the checksum supplied through a trusted channel.
+Stop on a mismatch. If the checksum matches, extract the ZIP on the computer.
+Run the remaining shell commands on the gateway in MSKTerm.
+
+STEP 3. MSKTerm Terminal after signing in over SSH
+
+mkdir -m 700 /tmp/mskvpn-setup
+
+If this directory already exists, stop. Otherwise open the directory below
+on the gateway in the Files pane and upload setup.sh and mskvpn.run.
+
+/tmp/mskvpn-setup
+
+Once both files have arrived, start the wizard in Terminal.
+
+cd /tmp/mskvpn-setup && bash ./setup.sh
+
+STEPS 4 TO 6. Follow page 2 of the PDF
+Create the connection in UniFi when prompted. Name it MSKVpn.
+On Ultra, type TEST when asked. Wait for the wizard to request the QR code
+before uploading invite.png to the same directory in Files.
+
+At “Для установки введите”, type INSTALL and press Enter.
+At “MSKVpn ещё запускается”, press Enter once each time you see the prompt.
+At “Для сохранения введите”, type OK and press Enter to confirm.
+Pressing Enter without OK at the final prompt cancels installation.
+
+STEP 7. Gateway terminal after successful confirmation
+
+/data/mskvpn-wan2/mskvpn.run status
+
+/data/mskvpn-wan2/mskvpn.run verify
+
+STEP 8. Phone browser before and after creating the routing policy
+
+https://1.1.1.1/cdn-cgi/trace
+
+IF THE SSH CONNECTION DROPS DURING INSTALLATION
+Reconnect over SSH first. If your own file from step 3 is still in the
+temporary directory, run the command below and check page 3 of the PDF.
+
+/tmp/mskvpn-setup/mskvpn.run status
+
+Copyright © 2026 iotdev.dev · MSKVpn

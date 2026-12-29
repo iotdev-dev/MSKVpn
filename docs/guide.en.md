@@ -1,6 +1,6 @@
 [Русский](guide.md) · **English**
 
-[MSKVpn](../README.en.md) · [Installation and updates](install.en.md) · [Clients](clients.en.md) · [Gallery](gallery.en.md)
+[MSKVpn](../README.en.md) · [New server](install.en.md) · [Upgrade](server-upgrade.en.md) · [Clients](clients.en.md) · [Gallery](gallery.en.md)
 
 # Give a device access and verify its connection
 
@@ -48,10 +48,10 @@ Download and install the [client for your platform](clients.en.md).
 
 | Client | What to do |
 | --- | --- |
-| Android 0.6.34 | On the **QR activation** screen, tap **Scan QR code**. If the image is already on your phone, tap **Select QR image**. Allow Android to set up the VPN connection when prompted. |
-| Windows or Linux, Desktop 0.1.23 | Save the original PNG from the console. On the **Add a subscription** screen in the installed client, click **Select PNG or JSON** and choose that file. |
-| [Linux Console](console.en.md) | Open the local panel via SSH and import the PNG for a separate subscription. |
-| [UCG Fiber or Ultra](ucg.en.md) | Issue the QR when the wizard requests the file. After activation, create a UniFi policy for one device. |
+| [Android 0.6.34](clients.en.md#android) | On the **QR activation** screen, tap **Scan QR code**. If the image is already on your phone, tap **Select QR image**. Allow Android to set up the VPN connection when prompted. |
+| [Windows](clients.en.md#windows) · [Linux Desktop](clients.en.md#linux) 0.1.23 | Save the original PNG from the console. On the **Add a subscription** screen in the installed client, click **Select PNG or JSON** and choose that file. |
+| [Linux Console](console.en.md) | Open the local panel over SSH, choose the PNG and click **Add subscription**. |
+| [UCG Fiber or Ultra](ucg.en.md#p2) | Upload a valid QR code when prompted in step 5. Issue one at this point if you do not have it yet. After activation, create a UniFi policy for one device. |
 
 On Android, Windows and Linux, if the tunnel is still off after activation, select **Connect VPN**. On the device, open a website that should use the VPN.
 
@@ -111,7 +111,7 @@ sudo /opt/awg-fleet/mskvpn-server routing-dns --domains=app.example.com,files.ex
 sudo systemctl restart awg-fleet
 ~~~
 
-**If the gateway sees different IP addresses**, you can also use DNS answers from a trusted [UCG WAN 1.2.8 gateway](ucg.en.md#p6). In step 3 use the commands below instead, replacing `office` with the name of an active gateway subscription. These answers travel through the VPN to your controller and apply only to that subscription. You can specify up to 32 names separated by commas. Reapply the settings if you rebind a subscription.
+**If the gateway sees different IP addresses**, you can also use DNS answers from a trusted [UCG WAN 1.2.8 gateway](ucg.en.md). In step 3 use the commands below instead, replacing `office` with the name of an active gateway subscription. These answers travel through the VPN to your controller and apply only to that subscription. You can specify up to 32 names separated by commas. Reapply the settings if you rebind a subscription.
 
 ~~~sh
 sudo /opt/awg-fleet/mskvpn-server routing-dns --domains=app.example.com,files.example.com --gateways=office
@@ -164,4 +164,4 @@ An explicit deny rule in any shared network takes priority over allow rules in o
 
 To review changes, open **Overview → Management log**. When reporting a problem, include the server and client versions, event time with time zone, expected result and error message. Remove usernames, addresses, keys, QR codes and the console path.
 
-[Installation and updates](install.en.md) · [Client setup](clients.en.md) · [Documentation](README.en.md)
+[New server](install.en.md) · [Upgrade](server-upgrade.en.md) · [Client setup](clients.en.md) · [Documentation](README.en.md)

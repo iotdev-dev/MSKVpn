@@ -2,54 +2,40 @@
 
 <a id="downloads"></a>
 
-# MSKVpn on UniFi Cloud Gateway — UCG Fiber and UCG Ultra
+# MSKVpn on UCG Fiber and UCG Ultra
 
-**UCG WAN 1.2.8** · [Print guide, 7-page PDF](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/MSKVpn-UCG-1.2.8-EN.pdf) · [SHA-256](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/SHA256SUMS.txt)
+**UCG WAN 1.2.8** adds a WAN in UniFi. After setup you decide which devices use it. If you have an invitation you can skip installing a server. The wizard prompts are in Russian.
 
-Setup creates a separate WAN in UniFi. You decide which devices use it. Start with one phone. Reserve one unused physical port for as long as this client is running.
+| Gateway state | Instructions | Download | Final response |
+| --- | --- | --- | --- |
+| No client yet | [Install from scratch](#p2) | [Install-RU](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/MSKVpn-UCG-WAN-1.2.8-Install-RU.zip) | `OK` |
+| 1.2.4 · `confirmed` | [Upgrade without a QR code](#p6) | [Upgrade-from-1.2.4-RU](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/MSKVpn-UCG-WAN-1.2.8-Upgrade-from-1.2.4-RU.zip) | `CONFIRM` |
+| 1.2.8 · `confirmed` | [Check the connection](#p5) | None | — |
+| Lost the connection or unsure | [Check status](#p7) | Wait | — |
 
-| Scenario | ZIP | Transfer to the gateway |
-| --- | --- | --- |
-| [First installation](#p2) | [Install-RU 1.2.8](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/MSKVpn-UCG-WAN-1.2.8-Install-RU.zip) | `mskvpn.run` + `setup.sh` |
-| [1.2.4 → 1.2.8](#p6) | [Upgrade 1.2.8](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/MSKVpn-UCG-WAN-1.2.8-Upgrade-from-1.2.4-RU.zip) | `mskvpn.run` + `upgrade.sh` |
-
-> **New installation.** Pages 2–5. Use Install-RU 1.2.8. Get a QR code when prompted. **Running 1.2.4? Go to [section 6](#p6).** No new QR code is needed. If 1.2.8 is confirmed, skip setup and upgrade. The wizard prompts are in Russian.
-
-[1. Compatibility](#p1) · [2. Prepare your PC and gateway](#p2) · [3. Add the WAN in UniFi](#p3) · [4. Activate the subscription](#p4) · [5. Check one phone first](#p5) · [6. Upgrade 1.2.4 → 1.2.8](#p6) · [7. If something goes wrong](#p7)
+[Full PDF guide](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/MSKVpn-UCG-1.2.8-EN.pdf) · [SHA-256](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/SHA256SUMS.txt)
 
 <a id="p1"></a>
+<a id="p2"></a>
 
-## 1. Compatibility and requirements
+## First installation
 
-> **Where the controller address comes from**
->
-> UCG WAN reads the address from the invitation and subscription. DNS SRV is supported. The controller needs a reachable public IPv4 address. Private or IPv6-only endpoints are unsupported.
+[Three-page quick start](MSKVpn-UCG-1.2.8-Quickstart-EN.pdf) · [Copyable commands](Commands-EN.txt)
 
-### Gateways tested with 1.2.4
-
-| Model | UniFi OS | Network | Test setup |
-| --- | --- | --- | --- |
-| UCG Fiber | 6.0.19 | 11.1.65 | WAN2 |
-| UCG Ultra · A678 | 6.0.19 | 11.1.65 | WAN3 |
-
-WAN, SLA and HTTPS were checked on these gateways with 1.2.4. UniFi assigns the WAN number. Initial setup, the 1.2.4 → 1.2.8 upgrade and rollback were tested in the lab. The direct upgrade was not tested on physical gateways. Reboots and firmware changes were outside the tests.
+Open UniFi in a browser and MSKTerm side by side. Run Windows commands on your PC and gateway commands in the SSH terminal. You need a working primary WAN and someone who can issue a QR invitation.
 
 > [!WARNING]
 > **Keep one physical port empty**
 >
 > Reserve a free port without a cable or SFP module for as long as the client runs. Keep the ISP uplink, your LAN and the connection used to manage the gateway on other ports.
 
-The tunnel depends on your ISP. Work locally during a maintenance window. Keep the port empty even if Ultra does not detect a cable. The ZIP names end in RU because the wizard prompts are in Russian.
+**Models** · UCG Fiber and UCG Ultra with board A678. On Fiber the port must have had no link since boot. Keep `10.203.241.0/30` free. The controller needs a reachable public IPv4. Its address comes from the invitation.
 
-<a id="p2"></a>
+### 1. Verify the ZIP on your PC
 
-## 2. Prepare your PC and gateway
+[Download MSKVpn-UCG-WAN-1.2.8-Install-RU.zip](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/MSKVpn-UCG-WAN-1.2.8-Install-RU.zip)
 
-Keep UniFi and MSKTerm open side by side. Run PC commands on Windows and gateway commands in the interactive SSH terminal.
-
-### 1. Windows PC • verify the archive you received
-
-Download the Install-RU archive from the release. Open its containing folder in File Explorer, type cmd in the address bar and press `Enter`. Run this command, adjusting the quoted filename if necessary.
+Open the download folder in File Explorer. Type `cmd` in the address bar and press `Enter`.
 
 **Windows PC   /   first installation**
 
@@ -57,19 +43,19 @@ Download the Install-RU archive from the release. Open its containing folder in 
 certutil -hashfile "MSKVpn-UCG-WAN-1.2.8-Install-RU.zip" SHA256
 ~~~
 
-**SHA-256   /   Install-RU.zip**
+**SHA-256**
 
 ~~~text
-ff7775ae01b3bce86c8fc0fa8a02450bfc0ba2f9ee50a635c1062719ba0a13ed
+89af7e4f5dca197ddaa9d5206e4e118b99854e619587774d73da405555c12c97
 ~~~
 
-Compare all 64 characters, ignoring case. Stop on a mismatch. Extract the verified ZIP on the computer. The hash applies to the entire ZIP. Keep `mskvpn.run` and `setup.sh` together.
+Stop if the digest differs. Extract the verified ZIP on your computer. The Russian Установка.pdf and Команды.txt stay on your computer. Use the English quick start above if needed.
 
-### 2. UniFi • save a backup
+### 2. Back up UniFi and connect to the gateway
 
 Download an offline backup from Settings → Control Plane → Backups. Enable console SSH under Settings → Control Plane → Console. Keep SSH off the public internet.
 
-### 3. MSKTerm • connect to the gateway’s LAN IPv4
+#### Find the gateway and open SSH
 
 **Windows PC   /   find Default Gateway on your active network**
 
@@ -91,11 +77,7 @@ df -h /data
 
 <a id="p3"></a>
 
-## 3. Add the WAN in UniFi
-
-Keep SSH open. You only need two files at this point. Wait before requesting a QR invitation.
-
-### 4. Gateway terminal • create a temporary directory
+### 3. Upload two files and start the wizard
 
 **Gateway   /   root**
 
@@ -103,11 +85,11 @@ Keep SSH open. You only need two files at this point. Wait before requesting a Q
 mkdir -m 700 /tmp/mskvpn-setup
 ~~~
 
-A successful command prints nothing. If the directory exists, leave the contents and permissions intact. Stop and check the previous operation on [page 7](#p7).
+No output means the directory was created. If it already exists, stop and check the previous operation.
 
-### 5. Files • upload mskvpn.run and setup.sh
+#### MSKTerm • Files tab
 
-In the MSKTerm file pane, open `/tmp/mskvpn-setup` on the gateway. Transfer both files from the same archive, preserving their names and contents. Start the wizard on the gateway.
+Open `/tmp/mskvpn-setup` on the gateway in MSKTerm. Upload only `mskvpn.run` and `setup.sh` from Install-RU. Keep both filenames unchanged. Return to Terminal.
 
 **Gateway   /   start the wizard**
 
@@ -115,15 +97,15 @@ In the MSKTerm file pane, open `/tmp/mskvpn-setup` on the gateway. Transfer both
 cd /tmp/mskvpn-setup && bash ./setup.sh
 ~~~
 
-### 6. Read the wizard output
+### 4. Create the MSKVpn connection in UniFi
 
 | Message | Next step |
 | --- | --- |
 | «Предлагается свободный порт…» | Record the physical port number. Add a connection using the settings below. |
-| MSKVpn · WAN… · порт… | Check the port and settings. Skip to [page 4](#p4) without adding a duplicate. |
+| MSKVpn · WAN… · порт… | Check the settings, then go to step 5. Skip the new WAN setup below. |
 | «Нет свободного…» or an error | Stop. Keep the existing ISP and management connections intact. |
 
-### 7. UniFi Network → Settings → Internet
+#### UniFi Network → Settings → Internet
 
 Add a connection on the proposed port. For example, «порт 4 (eth3)» means physical jack 4. The WAN number can be different.
 
@@ -137,52 +119,40 @@ Save and wait for UniFi to apply the change. Press `Enter` at «Сохранит
 
 <a id="p4"></a>
 
-## 4. Activate the subscription
+### 5. Check the port and upload the QR code
 
-Read the prompt each time. Type the uppercase English responses exactly as shown.
+- **UCG Fiber   /   UCGF** — The wizard asks for the QR after checking the port. Skip `TEST` on Fiber.
 
-### 8. Follow the instructions for your model
+- **UCG Ultra   /   UDRULT, A678 board** — When prompted, type `TEST` and press `Enter`. The wizard checks DHCP without a QR code and restores the port. Wait for «Откат и повторная проверка прошли успешно». Stop if the test or rollback fails.
 
-> **UCG Fiber   /   UCGF**
->
-> After checking the port, the wizard requests a QR file. Skip `TEST` and go directly to step 9.
+#### When the wizard requests the file
 
-> **UCG Ultra   /   UDRULT, A678 board**
->
-> When prompted, type `TEST` and press `Enter`. The wizard checks DHCP without a QR code and restores the port. Wait for «Откат и повторная проверка прошли успешно». Stop if the test or rollback fails.
-
-### 9. Request a QR code when asked for the file
-
-Use Subscriptions → Issue QR on your controller for a dedicated gateway subscription, or ask your administrator to issue one. Download the original PNG and check the activation deadline.
+If your gateway QR code is still valid, use that PNG. Otherwise ask your administrator for one or open Subscriptions → Issue QR on the controller. Use a separate subscription for this gateway.
 
 Name your copy `invite.png`. Use a PNG of at most 384 KiB. Upload it through the file pane to the path below and check for a duplicate .png extension. Return to the terminal and press `Enter`.
 
 **Path on the gateway   /   file location**
 
-~~~text
-/tmp/mskvpn-setup/invite.png
-~~~
+`/tmp/mskvpn-setup/invite.png`
 
-### 10. Stay at the terminal until the wizard finishes
+### 6. Confirm setup at the gateway terminal
 
 | Prompt | How to respond |
 | --- | --- |
 | «Для установки введите…» | Type `INSTALL` and press `Enter`. This enables the service and autostart and may consume the QR code. |
-| «MSKVpn ещё запускается…» | Press `Enter` once each time this prompt appears. To cancel at this prompt, type q and press `Enter`. |
+| «MSKVpn ещё запускается…» | Press `Enter` once each time this prompt appears. To cancel at this prompt, type `q` and press `Enter`. |
 | «Для сохранения введите…» | Check the exit and connection. Type `OK` and press `Enter` to commit the installation. |
 
 > [!WARNING]
-> **A blank Enter at the final prompt cancels installation**
+> **A blank `Enter` at the final prompt cancels installation**
 >
-> After `INSTALL`, you have up to 16 seconds per prompt. Follow the displayed countdown. If you miss it or lose SSH, see [page 7](#p7).
+> After `INSTALL`, you have up to 16 seconds per prompt. Follow the displayed countdown. If you miss it or lose SSH, [check the gateway status](#p7).
 
 <a id="p5"></a>
 
-## 5. Check one phone first
+### 7. Verify the VPN connection
 
-Online confirms gateway connectivity. A separate routing policy determines which devices use the MSKVpn connection.
-
-### 11. Gateway • run these commands one at a time
+Run one command at a time. The `wan2` path is the same for every WAN number. If either check fails, [check the installation](#p7) before adding a policy.
 
 **Gateway   /   use the wan2 path for both WAN2 and WAN3**
 
@@ -196,18 +166,18 @@ Online confirms gateway connectivity. A separate routing policy determines which
 
 | Command | Success indicators |
 | --- | --- |
-| `status` | `1.2.8-ucg-wan`, the chosen WAN, `confirmed`, `enabled` and `ActiveState=active`. |
-| `verify` | Online, `native SLA healthy` and an `exit=` line. Record the external IPv4 after `exit=`. |
+| status | `1.2.8-ucg-wan`, the chosen WAN, `confirmed`, `enabled` and `ActiveState=active`. |
+| verify | Online, `native SLA healthy` and an `exit=` line. Record the external IPv4 after `exit=`. |
 
 In UniFi, check that MSKVpn is Online and that the original uplink is still primary. Stop on any error. Only create a policy after a successful check.
 
-### 12. Phone • note the IPv4 before adding a policy
+### 8. Route one device through the VPN
 
-Join Wi-Fi on this gateway. Disable mobile data and other VPNs. Visit the address below and record the `ip=` line. Cloudflare sees the outgoing IP. The `verify` command uses the same service.
+Join Wi-Fi on this gateway. Disable mobile data and other VPNs. Visit the address below and record the `ip=` line. Cloudflare sees the outgoing IP. The verify command uses the same service.
 
-Phone browser · <https://1.1.1.1/cdn-cgi/trace>
+**Phone browser** · <https://1.1.1.1/cdn-cgi/trace>
 
-### 13. UniFi Network • select one device
+#### UniFi Network • add a rule for the phone
 
 Settings → Policy Table → Create New Policy → Route → Policy-Based. If your menus differ, look for Policy-Based Routing. Name the rule “Phone via MSKVpn”.
 
@@ -217,28 +187,27 @@ Settings → Policy Table → Create New Policy → Route → Policy-Based. If y
 | Interface / VPN Tunnel | Select the WAN named MSKVpn. |
 | Kill Switch | On blocks matching traffic if the WAN fails. Off allows a fallback to another connection. |
 
-Save. Reopen the address in a private tab. The `ip=` value should match `exit=` and differ from the original IPv4. A device outside the policy should keep its original exit. If both addresses were identical to start with, the result is inconclusive. This checks IPv4 only. See [page 7](#p7) for cleanup.
+Reload the address in a private tab. Compare `ip=` with `exit=` and your phone’s original IPv4. A changed address matching `exit=` confirms success. If both addresses were identical to start with, the test is inconclusive. This tests IPv4 only. Use the gateway’s DNS for site rules.
 
-> For site-specific routes, use the gateway’s DNS. Secure DNS in your browser may return a different address.
+### 9. Remove temporary files
+
+After verification remove only your `setup.sh`, `mskvpn.run` and `invite.png` from `/tmp/mskvpn-setup`, then the empty folder. Keep `/data/mskvpn-wan2`. Turn off SSH if you enabled it for setup.
+
+**Done.** If the phone uses the intended exit, stop here.
+
+---
 
 <a id="p6"></a>
 
-## 6. Direct upgrade from 1.2.4 to 1.2.8
+## Direct upgrade from 1.2.4 to 1.2.8
 
-Keep your subscription and WAN. No new QR code is needed. Expect a brief VPN outage. Back up UniFi and connect as root over local SSH as shown on page 2.
+Use only the upgrade ZIP. The WAN assignment and subscription are preserved. **No QR or `setup.sh` is needed.** Expect a brief VPN outage. Use a separate local connection.
 
-### 1. Check the gateway before upgrading
+Back up UniFi under **Settings → Control Plane → Backups**. From another port on your LAN, open an SSH session as `root` to the gateway’s local IPv4. Verify the host key. Leave the reserved WAN port empty. Keep SSH off the internet.
 
-**Gateway   /   client status and file exchange support**
+### 1. On your computer, verify and extract the upgrade ZIP
 
-~~~sh
-cd /data/mskvpn-wan2 && ./mskvpn.run status && ./mskvpn.run verify
-mv --help | grep -F -- --exchange
-~~~
-
-Proceed only with `1.2.4-ucg-wan`, `confirmed`, `ActiveState=active`, WAN Online and healthy SLA. The second command must show `--exchange`. Stop if it is missing. Keep SSH open.
-
-### 2. Check the ZIP and extract it on your computer
+[Download MSKVpn-UCG-WAN-1.2.8-Upgrade-from-1.2.4-RU.zip](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/MSKVpn-UCG-WAN-1.2.8-Upgrade-from-1.2.4-RU.zip)
 
 **Windows   /   open cmd in the ZIP folder**
 
@@ -246,11 +215,31 @@ Proceed only with `1.2.4-ucg-wan`, `confirmed`, `ActiveState=active`, WAN Online
 certutil -hashfile "MSKVpn-UCG-WAN-1.2.8-Upgrade-from-1.2.4-RU.zip" SHA256
 ~~~
 
-**SHA-256   /   stop if any digit differs**
+**SHA-256**
 
 ~~~text
 697d32796987b6d4116b2fc2934f2d1e1e750ef41d714ba24b1133322741bbb9
 ~~~
+
+Compare all 64 characters. Extract the ZIP on your PC only if the digest matches.
+
+### 2. Check the gateway before upgrading
+
+**Gateway   /   client status and file exchange support**
+
+~~~sh
+cd /data/mskvpn-wan2 && ./mskvpn.run status && ./mskvpn.run verify
+~~~
+
+~~~sh
+df -h /data
+~~~
+
+~~~sh
+mv --help | grep -F -- '--exchange'
+~~~
+
+Require `1.2.4-ucg-wan`, `confirmed`, `ActiveState=active`, WAN Online and a healthy SLA. Stop unless you see `--exchange` and at least 68 MiB free on /data.
 
 ### 3. Use a fresh directory and start the wizard
 
@@ -262,15 +251,16 @@ mkdir -m 700 /tmp/mskvpn-setup
 
 Open Files in MSKTerm. Upload only `mskvpn.run` and `upgrade.sh` from the upgrade ZIP to `/tmp/mskvpn-setup`. Switch back to Terminal.
 
-**Gateway   /   start upgrade**
+**Gateway   /   read step 4 before you start**
 
 ~~~sh
 cd /tmp/mskvpn-setup && bash ./upgrade.sh
 ~~~
 
-> **4. Type `CONFIRM` within 30 seconds of the prompt**
->
-> Wait for the exit check. If WAN is online, SLA is healthy and SSH still works, type `CONFIRM` and press Enter. Without confirmation, the previous version and profile are restored. If SSH drops, wait for recovery. Do not run the wizard again.
+### 4. Type `CONFIRM` within 30 seconds of the prompt
+
+> [!WARNING]
+> Wait for the exit check. If WAN is online, SLA is healthy and SSH still works, type `CONFIRM` and press `Enter`. Without confirmation, the previous version and profile are restored. If SSH drops, wait for recovery. Do not run the wizard again.
 
 ### 5. Open a new SSH session and check again
 
@@ -280,15 +270,17 @@ cd /tmp/mskvpn-setup && bash ./upgrade.sh
 cd /data/mskvpn-wan2 && ./mskvpn.run status && ./mskvpn.run verify
 ~~~
 
-Look for `1.2.8-ucg-wan` and the same health indicators as in step 1. If rolled back, verify 1.2.4. Check the phone’s exit on page 5. When the checks pass, clean up as shown on page 7.
+Expect `1.2.8-ucg-wan`, `confirmed` and a healthy WAN. After rollback, verify 1.2.4. After checking, remove your `upgrade.sh` and `mskvpn.run` from the temporary directory, then the empty directory.
+
+---
 
 <a id="p7"></a>
 
-## 7. If something goes wrong
+## If something goes wrong
 
 Restore local SSH access first. Check the state of the previous operation before starting another one.
 
-### Check the installation state
+#### Check the installation state
 
 **Interrupted first installation only   /   if the temporary package is executable**
 
@@ -304,8 +296,8 @@ Restore local SSH access first. Check the state of the previous operation before
 
 | Result | Action |
 | --- | --- |
-| `confirmed` | Run verify from page 5. Expect 1.2.8 after the upgrade. If 1.2.4 has returned, check that it works. |
-| `pending=…` | Without a signal from the wizard, rollback starts after about 32 seconds. Allow extra time for recovery and check the `status` again. |
+| `confirmed` | Run verify from [step 7](#p5). Expect 1.2.8 after the upgrade. If 1.2.4 has returned, check that it works. |
+| `pending=…` | Without a signal from the wizard, rollback starts after about 32 seconds. Allow extra time for recovery and check the status again. |
 | `not installed` | Check the physical port and primary WAN. If you entered `INSTALL`, you may need a new QR code. |
 | `incomplete` or error | Stop and collect the service log for your administrator. Leave the port and working directory intact. |
 
@@ -315,16 +307,29 @@ Restore local SSH access first. Check the state of the previous operation before
 journalctl -u mskvpn-wan2 -n 50 --no-pager
 ~~~
 
-### Return the phone to its original route
+#### Return the phone to its original route
 
 Disable only the new rule in Policy Table and check the phone’s IPv4 again. The client stays installed. Rolling back a first installation leaves the WAN entry you created in UniFi.
 
-### Clean up after the result is confirmed
+#### Clean up after the result is confirmed
 
 In `/tmp/mskvpn-setup` remove only your temporary files, including `invite.png` if it remains. Remove the directory when empty. Keep `/data/mskvpn-wan2`. Never share the QR code, profile or unredacted logs. Turn SSH off if you enabled it just for this procedure.
 
-### Ubiquiti documentation
+## Compatibility and test coverage
 
-[SSH](https://help.ui.com/hc/en-us/articles/204909374-Connecting-to-UniFi-with-Debug-Tools-SSH) · [Backups](https://help.ui.com/hc/en-us/articles/360008976393-Backups-and-Migration-in-UniFi) · [WAN / SLA](https://help.ui.com/hc/en-us/articles/360052548713-WAN-Failover-Load-Balancing-and-Port-Remapping-on-UniFi-Gateways) · [Policy-Based Routing](https://help.ui.com/hc/en-us/articles/12566175125783-UniFi-Gateway-Policy-Based-Routing)
+#### Gateways tested with 1.2.4
+
+| Model | UniFi OS | Network | Test setup |
+| --- | --- | --- | --- |
+| UCG Fiber | 6.0.19 | 11.1.65 | WAN2 |
+| UCG Ultra · A678 | 6.0.19 | 11.1.65 | WAN3 |
+
+WAN, SLA and HTTPS were checked on these gateways with 1.2.4. UniFi assigns the WAN number. Initial setup, the 1.2.4 → 1.2.8 upgrade and rollback were tested in the lab. The direct upgrade was not tested on physical gateways. Reboots and firmware changes were outside the tests.
+
+> **Where the controller address comes from**
+>
+> UCG WAN reads the address from the invitation and subscription. DNS SRV is supported. The controller needs a reachable public IPv4 address. Private or IPv6-only endpoints are unsupported.
+
+**Ubiquiti documentation** · [SSH](https://help.ui.com/hc/en-us/articles/204909374-Connecting-to-UniFi-with-Debug-Tools-SSH) · [Backups](https://help.ui.com/hc/en-us/articles/360008976393-Backups-and-Migration-in-UniFi) · [WAN / SLA](https://help.ui.com/hc/en-us/articles/360052548713-WAN-Failover-Load-Balancing-and-Port-Remapping-on-UniFi-Gateways) · [Policy-Based Routing](https://help.ui.com/hc/en-us/articles/12566175125783-UniFi-Gateway-Policy-Based-Routing)
 
 [↑ Downloads](#downloads) · [Linux Console](console.en.md) · [Components and licenses](client-components.en.md)
