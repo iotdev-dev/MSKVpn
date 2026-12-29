@@ -1,10 +1,10 @@
-**Русский** · [English](README.en.md) · [Список изменений](CHANGELOG.md) · [Документация](docs/README.md) · [Сравнение](docs/compare.md) · [Конфиденциальность](PRIVACY.md) · [Скачать документацию RU + EN](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/MSKVpn-Docs-2.0.75-RU-EN.zip)
+**Русский** · [English](README.en.md) · [Список изменений](CHANGELOG.md) · [Документация](docs/README.md) · [Сравнение](docs/compare.md) · [Конфиденциальность](PRIVACY.md) · [Скачать документацию RU + EN](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.76/MSKVpn-Docs-2.0.76-RU-EN.zip)
 
 ![MSKVpn — VPN на своём сервере для Android, Windows и Linux](docs/cover.png)
 
 # MSKVpn — свой VPN-сервер с AmneziaWG и веб-панелью
 
-**[Скачать 2.0.75](https://github.com/iotdev-dev/MSKVpn/releases/tag/v2.0.75)** · [С чего начать](#с-чего-начать) · [Подключение клиента](docs/clients.md) · [UniFi](docs/ucg.md) · [Галерея](docs/gallery.md) · [Скачать демо](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.73/MSKVpn-Demo-2.0.73.html)
+**[Скачать 2.0.76](https://github.com/iotdev-dev/MSKVpn/releases/tag/v2.0.76)** · [С чего начать](#с-чего-начать) · [Подключение клиента](docs/clients.md) · [UniFi](docs/ucg.md) · [Галерея](docs/gallery.md) · [Скачать демо](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.73/MSKVpn-Demo-2.0.73.html)
 
 Разверните MSKVpn на своём VPS с Debian или Ubuntu. В веб-панели задайте срок доступа и лимит трафика для каждого устройства, затем отправьте приглашение по QR-коду. Подключите Android, Windows, Linux или шлюз UniFi Cloud Gateway.
 
@@ -17,11 +17,12 @@
 | Мне выдали QR-код | Установите клиент для [Android](docs/clients.md#android), [Windows](docs/clients.md#windows), [Linux с рабочим столом](docs/clients.md#linux) или [Linux без рабочего стола](docs/console.md). Свой сервер не нужен. |
 | У меня пустой VPS | [Установите сервер](docs/install.md), войдите в веб-консоль и [выдайте QR-код](docs/guide.md#2-создайте-подписку) для первого устройства. |
 | У меня шлюз UniFi | [Первая установка на Fiber или Ultra](docs/ucg.md#p2) · [Обновление с 1.2.4 без QR](docs/ucg.md#p6) |
-| Мой сервер уже работает | [Обновление с 2.0.74 Standard](docs/server-upgrade.md) · [Раздача обновлений приложений](docs/clients.md#admin) |
+| Мой сервер уже работает | [Обновление с 2.0.75 Standard](docs/server-upgrade.md) · [Раздача обновлений приложений](docs/clients.md#admin) |
+| Хочу проверить доступ к сайту через разные ноды | [Сравнить выходы без изменения маршрутов](docs/route-tester.md) |
 
 **[Конфиденциальность и доступ](PRIVACY.md)** · Установка MSKVpn не даёт разработчику доступа к вашей сети. При выборочной проверке кода выпуска 2.0.73 не обнаружены бэкдоры, скрытое управление или автоматическая отправка телеметрии, журналов и статистики разработчику либо сторонним организациям. [Что видит администратор](PRIVACY.md#что-видит-администратор-vpn) · [Запросы к внешним службам](PRIVACY.md#когда-mskvpn-обращается-к-внешним-службам) · [Границы проверки](PRIVACY.md#что-именно-проверено)
 
-**[Что изменилось в 2.0.75](CHANGELOG.md)** · Центр [обновляет IP-адреса сайтов в фоне](docs/guide.md#dns) и повторно применяет правила после перестановки маршрутов. Шлюзы UniFi можно [обновить с 1.2.4 до 1.2.8](docs/ucg.md#p6) без повторной активации.
+**[Новое в 2.0.76](CHANGELOG.md)** · [Сравните до трёх выходов для сайта](docs/route-tester.md) до изменения маршрутов. Посмотрите, через какой выход сайт отвечает стабильнее, и проверьте правило на одной подписке. Обновляется только сервер.
 
 [![Обзор сети с картой серверов, задержками и числом подключённых устройств](docs/overview.png)](docs/gallery.md)
 
@@ -31,16 +32,16 @@
 
 | Компонент | Платформа | Установщик |
 | --- | --- | --- |
-| **[Server 2.0.75 Standard](docs/install.md)** | Debian 12/13 или Ubuntu 24.04 · x64 и ARM64 | [Единый файл .run](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/MSKVpn-Server-2.0.75.run) |
-| **[Android 0.6.34](docs/clients.md#android)** | Android 8.0 и новее · ARM64 и x86-64 | [APK](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/MSKVpn-0.6.34.apk) |
-| **[Desktop 0.1.23](docs/clients.md#windows)** | Windows 10 и новее · x64 и ARM64 | [Установщик EXE](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/MSKVpn-Desktop-0.1.23-Windows-Setup.exe) |
-| **[Desktop 0.1.23](docs/clients.md#linux)** | Debian и Ubuntu | [DEB x64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/mskvpn-desktop_0.1.23_amd64.deb) · [DEB ARM64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/mskvpn-desktop_0.1.23_arm64.deb) |
-| **[Linux Console 0.1.23](docs/console.md)** | Debian и Ubuntu без рабочего стола | [DEB x64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/mskvpn-console_0.1.23_amd64.deb) · [DEB ARM64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/mskvpn-console_0.1.23_arm64.deb) |
-| **[UCG WAN 1.2.8](docs/ucg.md)** | UCG Fiber · UCG Ultra (A678) | [Установка](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/MSKVpn-UCG-WAN-1.2.8-Install-RU.zip) · [Обновление с 1.2.4](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/MSKVpn-UCG-WAN-1.2.8-Upgrade-from-1.2.4-RU.zip) |
+| **[Server 2.0.76 Standard](docs/install.md)** | Debian 12/13 или Ubuntu 24.04 · x64 и ARM64 | [Единый файл .run](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.76/MSKVpn-Server-2.0.76.run) |
+| **[Android 0.6.34](docs/clients.md#android)** | Android 8.0 и новее · ARM64 и x86-64 | [APK](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.76/MSKVpn-0.6.34.apk) |
+| **[Desktop 0.1.23](docs/clients.md#windows)** | Windows 10 и новее · x64 и ARM64 | [Установщик EXE](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.76/MSKVpn-Desktop-0.1.23-Windows-Setup.exe) |
+| **[Desktop 0.1.23](docs/clients.md#linux)** | Debian и Ubuntu | [DEB x64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.76/mskvpn-desktop_0.1.23_amd64.deb) · [DEB ARM64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.76/mskvpn-desktop_0.1.23_arm64.deb) |
+| **[Linux Console 0.1.23](docs/console.md)** | Debian и Ubuntu без рабочего стола | [DEB x64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.76/mskvpn-console_0.1.23_amd64.deb) · [DEB ARM64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.76/mskvpn-console_0.1.23_arm64.deb) |
+| **[UCG WAN 1.2.8](docs/ucg.md)** | UCG Fiber · UCG Ultra (A678) | [Установка](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.76/MSKVpn-UCG-WAN-1.2.8-Install-RU.zip) · [Обновление с 1.2.4](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.76/MSKVpn-UCG-WAN-1.2.8-Upgrade-from-1.2.4-RU.zip) |
 
 **UniFi** · Для первой установки нужен `setup.sh` и QR-код. Для перехода с 1.2.4 используйте `upgrade.sh` из отдельного ZIP. [Памятка для первой установки](docs/MSKVpn-UCG-1.2.8-Quickstart-RU.pdf) · [Проверка и восстановление](docs/ucg.md#p7)
 
-Перед запуском сверьте [SHA-256](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/SHA256SUMS.txt). [Сведения о подписях и ZIP для администраторов](docs/clients.md#admin) помогут выбрать пакет обновления. Для подключения нужен свой сервер или приглашение от администратора сети.
+Перед запуском сверьте [SHA-256](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.76/SHA256SUMS.txt). [Сведения о подписях и ZIP для администраторов](docs/clients.md#admin) помогут выбрать пакет обновления. Для подключения нужен свой сервер или приглашение от администратора сети.
 
 ## Что можно настроить
 
@@ -86,6 +87,6 @@
 
 MSKVpn доступен [только для некоммерческого использования](LICENSE.md). Исходный код собственных компонентов закрыт. В этом репозитории размещены документация и демонстрационные материалы. Установщики и клиентские обновления находятся в [Releases](https://github.com/iotdev-dev/MSKVpn/releases).
 
-[Сторонние компоненты](docs/components.md) сохраняют свои лицензии. [Скачать уведомления авторов](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/THIRD-PARTY-NOTICES.zip).
+[Сторонние компоненты](docs/components.md) сохраняют свои лицензии. [Скачать уведомления авторов](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.76/THIRD-PARTY-NOTICES.zip).
 
 Copyright © 2026 iotdev.dev · MSKVpn

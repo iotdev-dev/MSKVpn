@@ -1,10 +1,10 @@
-[Русский](README.md) · **English** · [Changelog](CHANGELOG.en.md) · [Documentation](docs/README.en.md) · [Compare VPNs](docs/compare.en.md) · [Privacy](PRIVACY.en.md) · [Download offline guides RU + EN](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/MSKVpn-Docs-2.0.75-RU-EN.zip)
+[Русский](README.md) · **English** · [Changelog](CHANGELOG.en.md) · [Documentation](docs/README.en.md) · [Compare VPNs](docs/compare.en.md) · [Privacy](PRIVACY.en.md) · [Download offline guides RU + EN](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.76/MSKVpn-Docs-2.0.76-RU-EN.zip)
 
 ![MSKVpn for Android, Windows and Linux](docs/cover.en.png)
 
 # MSKVpn — a self-hosted VPN server with AmneziaWG and a web UI
 
-**[Download 2.0.75](https://github.com/iotdev-dev/MSKVpn/releases/tag/v2.0.75)** · [Start here](#start-here) · [Connect a device](docs/clients.en.md) · [UniFi](docs/ucg.en.md) · [Gallery](docs/gallery.en.md) · [Download the English demo](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.73/MSKVpn-Demo-2.0.73-EN.html)
+**[Download 2.0.76](https://github.com/iotdev-dev/MSKVpn/releases/tag/v2.0.76)** · [Start here](#start-here) · [Connect a device](docs/clients.en.md) · [UniFi](docs/ucg.en.md) · [Gallery](docs/gallery.en.md) · [Download the English demo](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.73/MSKVpn-Demo-2.0.73-EN.html)
 
 Run MSKVpn on your own Debian or Ubuntu VPS. Set an expiry date and traffic quota for each device in the web console, then send a QR invitation. Connect Android, Windows, Linux or a UniFi Cloud Gateway.
 
@@ -17,11 +17,12 @@ Start with one server and let a laptop reach your home portal on TCP port 443. A
 | I have a QR invitation | Install the app for [Android](docs/clients.en.md#android), [Windows](docs/clients.en.md#windows), [Linux desktop](docs/clients.en.md#linux) or [headless Linux](docs/console.en.md). You do not need your own server. |
 | I have a new VPS | [Install the server](docs/install.en.md), sign in and [issue a QR invitation](docs/guide.en.md#2-create-a-subscription) for the first device. |
 | I have a UniFi gateway | [Set up a Fiber or Ultra](docs/ucg.en.md#p2) · [Upgrade from 1.2.4 without a new QR](docs/ucg.en.md#p6) |
-| My server is already running | [Upgrade from 2.0.74 Standard](docs/server-upgrade.en.md) · [Distribute app updates](docs/clients.en.md#admin) |
+| My server is already running | [Upgrade from 2.0.75 Standard](docs/server-upgrade.en.md) · [Distribute app updates](docs/clients.en.md#admin) |
+| I want to test a website through different nodes | [Compare exits without changing routes](docs/route-tester.en.md) |
 
 **[Privacy and access](PRIVACY.en.md)** · Installing MSKVpn does not give the developer access to your network. Our targeted review of the 2.0.73 source code found no evidence of backdoors, hidden remote control or automatic reporting of telemetry, logs or usage statistics to the developer or other organizations. [What administrators see](PRIVACY.en.md#what-the-vpn-administrator-can-see) · [External requests](PRIVACY.en.md#when-mskvpn-contacts-external-services) · [Review scope](PRIVACY.en.md#what-we-checked)
 
-**[What changed in 2.0.75](CHANGELOG.en.md)** · The controller can [refresh website IP addresses in the background](docs/guide.en.md#dns) and rechecks DNS answers after you reorder routes. [Upgrade UniFi gateways from 1.2.4 to 1.2.8](docs/ucg.en.md#p6) without activating them again.
+**[New in 2.0.76](CHANGELOG.en.md)** · [Compare up to three exits for a website](docs/route-tester.en.md) before changing your routes. Check which exit works most reliably and try a rule on one subscription. Only the server needs updating.
 
 [![MSKVpn web console showing server locations, latency and connected devices](docs/overview.en.png)](docs/gallery.en.md)
 
@@ -31,16 +32,16 @@ Start with one server and let a laptop reach your home portal on TCP port 443. A
 
 | Component | Platform | Installer |
 | --- | --- | --- |
-| **[Server 2.0.75 Standard](docs/install.en.md)** | Debian 12/13 or Ubuntu 24.04 · x64 and ARM64 | [Universal .run](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/MSKVpn-Server-2.0.75.run) |
-| **[Android 0.6.34](docs/clients.en.md#android)** | Android 8.0 or later · ARM64 and x86-64 | [APK](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/MSKVpn-0.6.34.apk) |
-| **[Desktop 0.1.23](docs/clients.en.md#windows)** | Windows 10 or later · x64 and ARM64 | [EXE installer](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/MSKVpn-Desktop-0.1.23-Windows-Setup.exe) |
-| **[Desktop 0.1.23](docs/clients.en.md#linux)** | Debian and Ubuntu | [DEB x64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/mskvpn-desktop_0.1.23_amd64.deb) · [DEB ARM64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/mskvpn-desktop_0.1.23_arm64.deb) |
-| **[Linux Console 0.1.23](docs/console.en.md)** | Headless Debian and Ubuntu | [DEB x64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/mskvpn-console_0.1.23_amd64.deb) · [DEB ARM64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/mskvpn-console_0.1.23_arm64.deb) |
-| **[UCG WAN 1.2.8](docs/ucg.en.md)** | UCG Fiber · UCG Ultra (A678) | [Install](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/MSKVpn-UCG-WAN-1.2.8-Install-RU.zip) · [Upgrade from 1.2.4](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/MSKVpn-UCG-WAN-1.2.8-Upgrade-from-1.2.4-RU.zip) |
+| **[Server 2.0.76 Standard](docs/install.en.md)** | Debian 12/13 or Ubuntu 24.04 · x64 and ARM64 | [Universal .run](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.76/MSKVpn-Server-2.0.76.run) |
+| **[Android 0.6.34](docs/clients.en.md#android)** | Android 8.0 or later · ARM64 and x86-64 | [APK](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.76/MSKVpn-0.6.34.apk) |
+| **[Desktop 0.1.23](docs/clients.en.md#windows)** | Windows 10 or later · x64 and ARM64 | [EXE installer](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.76/MSKVpn-Desktop-0.1.23-Windows-Setup.exe) |
+| **[Desktop 0.1.23](docs/clients.en.md#linux)** | Debian and Ubuntu | [DEB x64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.76/mskvpn-desktop_0.1.23_amd64.deb) · [DEB ARM64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.76/mskvpn-desktop_0.1.23_arm64.deb) |
+| **[Linux Console 0.1.23](docs/console.en.md)** | Headless Debian and Ubuntu | [DEB x64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.76/mskvpn-console_0.1.23_amd64.deb) · [DEB ARM64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.76/mskvpn-console_0.1.23_arm64.deb) |
+| **[UCG WAN 1.2.8](docs/ucg.en.md)** | UCG Fiber · UCG Ultra (A678) | [Install](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.76/MSKVpn-UCG-WAN-1.2.8-Install-RU.zip) · [Upgrade from 1.2.4](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.76/MSKVpn-UCG-WAN-1.2.8-Upgrade-from-1.2.4-RU.zip) |
 
 **UniFi** · Use `setup.sh` and a QR invitation for initial setup. To upgrade from 1.2.4, use `upgrade.sh` from the separate ZIP. [First installation checklist](docs/MSKVpn-UCG-1.2.8-Quickstart-EN.pdf) · [Checks and recovery](docs/ucg.en.md#p7)
 
-Check the [SHA-256 sums](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/SHA256SUMS.txt) before running a package. The [client guide](docs/clients.en.md#admin) covers signatures, supported platforms and signed ZIP bundles for administrators. To connect, you need your own server or an invitation from a network administrator.
+Check the [SHA-256 sums](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.76/SHA256SUMS.txt) before running a package. The [client guide](docs/clients.en.md#admin) covers signatures, supported platforms and signed ZIP bundles for administrators. To connect, you need your own server or an invitation from a network administrator.
 
 ## What you can manage
 
@@ -86,6 +87,6 @@ When reporting a problem in [Issues](https://github.com/iotdev-dev/MSKVpn/issues
 
 MSKVpn is available [for non-commercial use only](LICENSE.en.md). Proprietary source code is closed. This repository contains documentation and demo images. Download installers and update bundles from [Releases](https://github.com/iotdev-dev/MSKVpn/releases).
 
-[Third-party components](docs/components.en.md) retain their own licenses. [Download notices](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/THIRD-PARTY-NOTICES.zip).
+[Third-party components](docs/components.en.md) retain their own licenses. [Download notices](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.76/THIRD-PARTY-NOTICES.zip).
 
 Copyright © 2026 iotdev.dev · MSKVpn

@@ -4,7 +4,7 @@
 
 **iotdev.dev · 26 December 2026**
 
-[Public release 2.0.73](https://github.com/iotdev-dev/MSKVpn/releases/tag/v2.0.73) · Android 0.6.33 · Desktop 0.1.22 for Windows and Linux
+The source code review covered [public release 2.0.73](https://github.com/iotdev-dev/MSKVpn/releases/tag/v2.0.73) · Android 0.6.33 · Desktop 0.1.22 for Windows and Linux.
 
 ## What the developer receives
 
@@ -47,6 +47,7 @@ An external service may see the source IP address, the time of the request and t
 | Action | Recipient and data |
 | --- | --- |
 | Installing packages and setting up HTTPS | APT mirrors receive package requests. When issuing a certificate through Let's Encrypt, the server submits the domain name and the contact email if supplied. If you connect HE DNS, the provider processes requests to manage DNS records. |
+| [Comparing exits](docs/route-tester.en.md) in 2.0.76 | At the administrator’s request, the controller contacts the specified destination through the selected exits. A DNS resolver may receive the hostname and the destination sees the exit IP. HTTPS checks request only the site root, omitting the path and query from the URL. |
 | Zooming in on the map or looking up an address | The browser requests map tiles from OpenStreetMap. While you type, your server may send the search text to Photon before you save the location. |
 | Looking up an IP address | RIPE services and the relevant regional internet registry may receive the selected public destination IP address. Refreshing cached results may repeat the request automatically. |
 | Searching for an Android app to use in a rule | Google Play or RuStore may receive the search terms or package name. |

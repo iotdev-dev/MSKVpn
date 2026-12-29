@@ -2,25 +2,37 @@
 
 # MSKVpn changelog
 
+## [2.0.76](https://github.com/iotdev-dev/MSKVpn/releases/tag/v2.0.76) · 29 December 2026
+
+### Server 2.0.76 Standard · route tester
+
+- In **Routes → Route check → Compare exits**, [compare up to three exits](docs/route-tester.en.md) by success rate and latency. The controller checks a website over HTTPS or a TCP connection over IPv4. Expand the results to see each IP address and why a check failed.
+- Comparisons leave active routes unchanged. To change a route, select an exit and a condition for one subscription or all subscriptions. Click **Add to draft**, check overlaps and rule order, then click **Apply routes**. For an exact domain in a global rule, you can enable [background DNS refresh](docs/guide.en.md#dns).
+- A [fresh installation](docs/install.en.md) and an [upgrade from 2.0.75 Standard](docs/server-upgrade.en.md) use the same signed `MSKVpn-Server-2.0.76.run` file for Linux x64 and ARM64. Make a backup before upgrading.
+
+### Clients
+
+[Client packages](docs/clients.en.md#versions) are identical to those in release 2.0.75. You can keep Android 0.6.34 (build 43), Desktop and Linux Console 0.1.23, and [UniFi UCG WAN 1.2.8](docs/ucg.en.md) installed as they are.
+
 ## [2.0.75](https://github.com/iotdev-dev/MSKVpn/releases/tag/v2.0.75) · 29 December 2026
 
 ### Server 2.0.75 Standard
 
-- After a change in route order, the controller reapplies the rules to DNS answers that are still valid. [Background DNS refresh](docs/guide.en.md#dns) tracks IPv4 changes for selected domains using the TTL of A and CNAME records. The list starts empty.
+- After a change in route order, the controller reapplies the rules to DNS answers that are still valid. [Background DNS refresh](https://github.com/iotdev-dev/MSKVpn/blob/bb65ea3db0b3d340bbc3669823a611d4bef92822/docs/guide.en.md#dns) tracks IPv4 changes for selected domains using the TTL of A and CNAME records. The list starts empty.
 - A trusted UniFi gateway can send its local DNS answers over the VPN to your controller. Each answer affects only the gateway’s subscription. Enable this option explicitly if your gateway and controller get different addresses.
-- Use the same signed `.run` file for a [fresh installation](docs/install.en.md) or an [upgrade from 2.0.74 Standard](docs/server-upgrade.en.md). Make a backup, check the SHA-256 digest and verify both signatures in the console before confirming.
-- [Fresh installation](docs/install.en.md) and [server upgrades](docs/server-upgrade.en.md) now have separate guides. [Choose the instructions for your device](docs/README.en.md).
+- Use the same signed `.run` file for a [fresh installation](https://github.com/iotdev-dev/MSKVpn/blob/bb65ea3db0b3d340bbc3669823a611d4bef92822/docs/install.en.md) or an [upgrade from 2.0.74 Standard](https://github.com/iotdev-dev/MSKVpn/blob/bb65ea3db0b3d340bbc3669823a611d4bef92822/docs/server-upgrade.en.md). Make a backup, check the SHA-256 digest and verify both signatures in the console before confirming.
+- [Fresh installation](https://github.com/iotdev-dev/MSKVpn/blob/bb65ea3db0b3d340bbc3669823a611d4bef92822/docs/install.en.md) and [server upgrades](https://github.com/iotdev-dev/MSKVpn/blob/bb65ea3db0b3d340bbc3669823a611d4bef92822/docs/server-upgrade.en.md) now have separate guides. [Choose the instructions for your device](https://github.com/iotdev-dev/MSKVpn/blob/bb65ea3db0b3d340bbc3669823a611d4bef92822/docs/README.en.md).
 
 ### UniFi UCG WAN 1.2.8
 
-- The **Install-RU** ZIP now includes a three-page setup guide and copyable commands in Russian. [English quick start](docs/MSKVpn-UCG-1.2.8-Quickstart-EN.pdf) · [Commands](docs/Commands-EN.txt). The ZIP has a new [SHA-256 digest](docs/ucg.en.md#p2). The client, setup wizard and upgrade ZIP are unchanged. Keep your confirmed 1.2.8 installation.
-- For a [new installation](docs/ucg.en.md#p2), use **Install-RU** with `setup.sh` and a new QR code. For a [direct upgrade from 1.2.4](docs/ucg.en.md#p6), use **Upgrade-from-1.2.4-RU** with `upgrade.sh`. The upgrade keeps the existing profile. Expect a short VPN interruption.
+- The **Install-RU** ZIP now includes a three-page setup guide and copyable commands in Russian. [English quick start](https://github.com/iotdev-dev/MSKVpn/blob/bb65ea3db0b3d340bbc3669823a611d4bef92822/docs/MSKVpn-UCG-1.2.8-Quickstart-EN.pdf) · [Commands](https://github.com/iotdev-dev/MSKVpn/blob/bb65ea3db0b3d340bbc3669823a611d4bef92822/docs/Commands-EN.txt). The ZIP has a new [SHA-256 digest](https://github.com/iotdev-dev/MSKVpn/blob/bb65ea3db0b3d340bbc3669823a611d4bef92822/docs/ucg.en.md#p2). The client, setup wizard and upgrade ZIP are unchanged. Keep your confirmed 1.2.8 installation.
+- For a [new installation](https://github.com/iotdev-dev/MSKVpn/blob/bb65ea3db0b3d340bbc3669823a611d4bef92822/docs/ucg.en.md#p2), use **Install-RU** with `setup.sh` and a new QR code. For a [direct upgrade from 1.2.4](https://github.com/iotdev-dev/MSKVpn/blob/bb65ea3db0b3d340bbc3669823a611d4bef92822/docs/ucg.en.md#p6), use **Upgrade-from-1.2.4-RU** with `upgrade.sh`. The upgrade keeps the existing profile. Expect a short VPN interruption.
 - For a new installation, type `OK` at the final prompt. For an upgrade from 1.2.4, type `CONFIRM` within 30 seconds after the connection check. If you lose the session, check the installed version and status before trying again.
 - Device coverage is limited to UCG Fiber and UCG Ultra (A678) with UniFi OS 6.0.19 and Network 11.1.65. The direct upgrade and rollback were tested in a lab. The direct upgrade has not been run on physical gateways.
 
 ### Other clients
 
-Android 0.6.34 (build 43), Desktop 0.1.23 for Windows and Linux, and Linux Console 0.1.23 are identical to the files in release 2.0.74. If you already have these versions, keep them. [Client release history](docs/clients.en.md#versions).
+Android 0.6.34 (build 43), Desktop 0.1.23 for Windows and Linux, and Linux Console 0.1.23 are identical to the files in release 2.0.74. If you already have these versions, keep them. [Client release history](https://github.com/iotdev-dev/MSKVpn/blob/bb65ea3db0b3d340bbc3669823a611d4bef92822/docs/clients.en.md#versions).
 
 ## [2.0.74](https://github.com/iotdev-dev/MSKVpn/releases/tag/v2.0.74) · December 28, 2026
 
