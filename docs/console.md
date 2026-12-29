@@ -2,7 +2,7 @@
 
 # MSKVpn Console для Linux без графической оболочки
 
-[DEB · amd64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.74/mskvpn-console_0.1.23_amd64.deb) · [DEB · arm64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.74/mskvpn-console_0.1.23_arm64.deb) · [SHA-256](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.74/SHA256SUMS.txt)
+[DEB · amd64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/mskvpn-console_0.1.23_amd64.deb) · [DEB · arm64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/mskvpn-console_0.1.23_arm64.deb) · [SHA-256](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/SHA256SUMS.txt)
 
 **Console 0.1.23** направляет трафик отдельного компьютера или сервера через VPN. Для управления достаточно SSH и браузера на вашем компьютере. Для [шлюза UniFi](ucg.md) используется отдельный комплект.
 

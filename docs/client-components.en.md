@@ -2,13 +2,13 @@
 
 # Third-party components in MSKVpn clients
 
-[Home](../README.en.md) · [Client setup](clients.en.md) · [Server components](components.en.md) · [Licences and notices (ZIP)](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.74/THIRD-PARTY-NOTICES.zip)
+[Home](../README.en.md) · [Client setup](clients.en.md) · [Server components](components.en.md) · [Licences and notices (ZIP)](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/THIRD-PARTY-NOTICES.zip)
 
-The MSKVpn Server 2.0.74 release includes **Android 0.6.34** (version code 43) and **Desktop 0.1.23** for Windows and Linux. For some builds the Version column shows a short commit ID. The linked project pages may show a newer release.
+The MSKVpn Server 2.0.75 release includes **Android 0.6.34** (version code 43) and **Desktop 0.1.23** for Windows and Linux. For some builds the Version column shows a short commit ID. The linked project pages may show a newer release.
 
 ## Linux Console and UniFi
 
-[Linux Console](console.en.md) ships as a separate Debian and Ubuntu package. [UCG WAN 1.2.4](ucg.en.md) uses [AmneziaWG Go](https://github.com/amnezia-vpn/amneziawg-go), [gozxing](https://github.com/makiuchi-d/gozxing) and [miekg/dns](https://github.com/miekg/dns). The UniFi Install-RU ZIP includes the `licenses` directory with third-party notices.
+[Linux Console](console.en.md) ships as a separate Debian and Ubuntu package. [UCG WAN 1.2.8](ucg.en.md) uses [AmneziaWG Go](https://github.com/amnezia-vpn/amneziawg-go), [gozxing](https://github.com/makiuchi-d/gozxing) and [miekg/dns](https://github.com/miekg/dns). Both UniFi ZIP files include the `licenses` directory with third-party notices.
 
 ## Shared components
 
@@ -57,4 +57,4 @@ The native client components use [Go](https://github.com/golang/go) 1.26.11, [x/
 - Android uses [x/exp](https://github.com/golang/exp) `9bf2ced13842` and [x/time](https://github.com/golang/time) 0.15.0.
 - Desktop uses [x/exp and x/exp/shiny](https://github.com/golang/exp) `7e4ce0ab07d0` and [x/xerrors](https://github.com/golang/xerrors) `5ec99f83aff1`.
 
-The [MSKVpn licence](../LICENSE.en.md) covers the project’s own components. The authors of the listed third-party projects retain their rights. See each component’s licence and [accompanying notices](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.74/THIRD-PARTY-NOTICES.zip) for its terms of use.
+The [MSKVpn licence](../LICENSE.en.md) covers the project’s own components. The authors of the listed third-party projects retain their rights. See each component’s licence and [accompanying notices](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/THIRD-PARTY-NOTICES.zip) for its terms of use.

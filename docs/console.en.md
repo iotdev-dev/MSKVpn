@@ -2,7 +2,7 @@
 
 # MSKVpn Console for headless Linux
 
-[DEB · amd64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.74/mskvpn-console_0.1.23_amd64.deb) · [DEB · arm64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.74/mskvpn-console_0.1.23_arm64.deb) · [SHA-256](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.74/SHA256SUMS.txt)
+[DEB · amd64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/mskvpn-console_0.1.23_amd64.deb) · [DEB · arm64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/mskvpn-console_0.1.23_arm64.deb) · [SHA-256](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/SHA256SUMS.txt)
 
 **Console 0.1.23** routes the traffic of a dedicated Linux host through the VPN. Manage it from your computer over SSH with a browser. [UniFi gateways](ucg.en.md) use a separate package.
 

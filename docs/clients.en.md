@@ -4,22 +4,24 @@
 
 Ask your administrator for a separate QR code for each device. The code expires if you do not activate it in time. Once you link the device, the subscription dates and data allowance determine how long it can connect. Anyone with the original PNG can use a valid invitation. Keep it private and leave it out of issue reports.
 
+[Client release history](#versions) · [Install Linux Console](console.en.md) · [Install on UniFi](ucg.en.md)
+
 ## Choose and verify a download
 
-Download the installer for your system from [release v2.0.74](https://github.com/iotdev-dev/MSKVpn/releases/tag/v2.0.74). Administrators who distribute updates through the console need the [signed ZIP bundles](#publish-updates-in-the-console).
+Download the installer for your system from [release v2.0.75](https://github.com/iotdev-dev/MSKVpn/releases/tag/v2.0.75). Administrators who distribute updates through the console need the [signed ZIP bundles](#publish-updates-in-the-console).
 
 | Device | Installer |
 | --- | --- |
-| Android 8.0 or later, ARM64 or x86-64 | [APK 0.6.34 · build 43](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.74/MSKVpn-0.6.34.apk) |
-| Windows 10 or later, x64 or ARM64 | [Universal EXE 0.1.23](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.74/MSKVpn-Desktop-0.1.23-Windows-Setup.exe) |
-| Debian or Ubuntu, x64 | [DEB 0.1.23 · amd64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.74/mskvpn-desktop_0.1.23_amd64.deb) |
-| Debian or Ubuntu, ARM64 | [DEB 0.1.23 · arm64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.74/mskvpn-desktop_0.1.23_arm64.deb) |
-| [Linux Console](console.en.md) · systemd, TUN | [DEB x64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.74/mskvpn-console_0.1.23_amd64.deb) · [DEB ARM64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.74/mskvpn-console_0.1.23_arm64.deb) |
-| [UniFi UCG Fiber / UCG Ultra](ucg.en.md) | [Install](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.74/MSKVpn-UCG-WAN-1.2.4-Install-RU.zip) |
+| Android 8.0 or later, ARM64 or x86-64 | [APK 0.6.34 · build 43](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/MSKVpn-0.6.34.apk) |
+| Windows 10 or later, x64 or ARM64 | [Universal EXE 0.1.23](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/MSKVpn-Desktop-0.1.23-Windows-Setup.exe) |
+| Debian or Ubuntu, x64 | [DEB 0.1.23 · amd64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/mskvpn-desktop_0.1.23_amd64.deb) |
+| Debian or Ubuntu, ARM64 | [DEB 0.1.23 · arm64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/mskvpn-desktop_0.1.23_arm64.deb) |
+| [Linux Console 0.1.23](console.en.md) · systemd, TUN | [DEB x64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/mskvpn-console_0.1.23_amd64.deb) · [DEB ARM64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/mskvpn-console_0.1.23_arm64.deb) |
+| [UniFi UCG WAN 1.2.8 · Fiber / Ultra](ucg.en.md) | [Install](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/MSKVpn-UCG-WAN-1.2.8-Install-RU.zip) · [From 1.2.4](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/MSKVpn-UCG-WAN-1.2.8-Upgrade-from-1.2.4-RU.zip) |
 
-**Choose a client.** Use Desktop on a graphical Linux system or Console on a dedicated headless host. The packages conflict. For UniFi, use the UCG WAN 1.2.4 Install-RU package. Testing covered only UCG Fiber and UCG Ultra A678 running UniFi OS 6.0.19 and Network 11.1.65.
+**Choose a client.** Use Desktop on a graphical Linux system or Console on a dedicated headless host. The packages conflict. For a fresh UCG WAN 1.2.8 installation, use [Install-RU](ucg.en.md#p2). If you have 1.2.4, follow the [upgrade guide](ucg.en.md#p6). Testing covered only UCG Fiber and UCG Ultra A678 running UniFi OS 6.0.19 and Network 11.1.65.
 
-Save [SHA256SUMS.txt](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.74/SHA256SUMS.txt) in the same folder. Check the complete SHA-256 digest before installation. If it differs, stop and download the file again. A checksum from the same release helps detect a corrupted download. To verify the origin independently, obtain the digest from a trusted source.
+Save [SHA256SUMS.txt](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/SHA256SUMS.txt) in the same folder. Check the complete SHA-256 digest before installation. If it differs, stop and download the file again. A checksum from the same release helps detect a corrupted download. To verify the origin independently, obtain the digest from a trusted source.
 
 On Windows, open PowerShell in the download folder. Compare `Hash` with the entry for your file. If you downloaded the Android APK on your computer, substitute its filename for the EXE.
 
@@ -92,15 +94,15 @@ If your administrator has published an update, connect to the VPN and click **Ch
 
 ## Publish updates in the console
 
-[Upgrade the central server to 2.0.74](install.en.md#upgrade). For in-app updates, upload the original ZIP files containing the manifest and both signatures. Keep each archive intact.
+[Upgrade the central server to 2.0.75](install.en.md#upgrade). For in-app updates, upload the original ZIP files containing the manifest and both signatures. Keep each archive intact.
 
-For UCG, follow the [initial setup guide](ucg.en.md#p2). For Linux Console, download the [separate DEB](console.en.md). The screenshots below show earlier example versions. Use the table for the current files.
+For UCG, follow the [initial setup guide](ucg.en.md#p2). For Linux Console, download the [separate DEB](console.en.md). The screenshots show Android 0.6.33 and Desktop 0.1.22 from [release 2.0.73](#versions). Use the ZIP files in the table below for a new deployment.
 
 | Channel | Update bundle |
 | --- | --- |
-| Android | [0.6.34 · build 43](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.74/mskvpn-0.6.34-android.zip) |
-| Windows | [0.1.23 · x64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.74/mskvpn-0.1.23-windows-amd64.zip) · [0.1.23 · ARM64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.74/mskvpn-0.1.23-windows-arm64.zip) |
-| Linux | [0.1.23 · x64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.74/mskvpn-0.1.23-linux-amd64.zip) · [0.1.23 · ARM64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.74/mskvpn-0.1.23-linux-arm64.zip) |
+| Android | [0.6.34 · build 43](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/mskvpn-0.6.34-android.zip) |
+| Windows | [0.1.23 · x64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/mskvpn-0.1.23-windows-amd64.zip) · [0.1.23 · ARM64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/mskvpn-0.1.23-windows-arm64.zip) |
+| Linux | [0.1.23 · x64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/mskvpn-0.1.23-linux-amd64.zip) · [0.1.23 · ARM64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/mskvpn-0.1.23-linux-arm64.zip) |
 
 **Clients → Android releases.** Click **Select ZIP → Upload release**. Check that the version code is **43**. Click **Publish** if the release is not active yet.
 
@@ -111,5 +113,18 @@ For UCG, follow the [initial setup guide](ucg.en.md#p2). For Linux Console, down
 [![Separate update channels for Windows and Linux](desktop.en.png)](desktop.en.png)
 
 The in-app updater verifies the manifest with Ed25519 and ML-DSA-65. Installing an APK, EXE or DEB manually skips this manifest check.
+
+<a id="versions"></a>
+
+## Client releases on GitHub
+
+Each row lists the client packages attached to that release. A dash means the release has no package for that platform. Verify each download against `SHA256SUMS.txt` from the same release.
+
+| GitHub release | Android · build | Desktop · Windows and Linux | Linux Console | UniFi UCG WAN |
+| --- | --- | --- | --- | --- |
+| [2.0.75](https://github.com/iotdev-dev/MSKVpn/releases/tag/v2.0.75) | 0.6.34 · 43 | 0.1.23 | 0.1.23 | 1.2.8 |
+| [2.0.74](https://github.com/iotdev-dev/MSKVpn/releases/tag/v2.0.74) | 0.6.34 · 43 | 0.1.23 | 0.1.23 | 1.2.4 |
+| [2.0.73](https://github.com/iotdev-dev/MSKVpn/releases/tag/v2.0.73) | 0.6.33 · 42 | 0.1.22 | — | — |
+| [2.0.72](https://github.com/iotdev-dev/MSKVpn/releases/tag/v2.0.72) | 0.6.32 · 41 | 0.1.20 | — | — |
 
 [Client components](client-components.en.md) · [Server components](components.en.md) · [Terms of use](../LICENSE.en.md) · [Third-party notices](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.74/THIRD-PARTY-NOTICES.zip)

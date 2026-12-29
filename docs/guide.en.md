@@ -4,7 +4,7 @@
 
 # Give a device access and verify its connection
 
-This guide covers MSKVpn Server 2.0.74 Standard. You can connect your first device with just the central server. Add regional nodes later if you need other internet exits.
+This guide covers MSKVpn Server 2.0.75 Standard. You can connect your first device with just the central server. Add regional nodes later if you need other internet exits.
 
 **Each subscription is linked to one device.** If someone uses a phone and a laptop, create two subscriptions. That way, you can disable a lost phone while keeping the laptop connected.
 
@@ -90,6 +90,42 @@ The gateway checks subscription rules first, then global rules under **Routes â†
 Go to **Nodes â†’ Add regional node** and enter the public IPv4 address and SSH details of a separate VPS. Select **Check SSH**. Before confirming, compare the host key fingerprint with the one shown in your VPS console.
 
 Enter the node name, two-letter region code and fully qualified domain name. Select **Continue to DNS**. For manual DNS, create the A record shown by the wizard, then select **Verify DNS and deploy**. If HE DNS is connected, select **Create DNS and deploy**. Wait for **Ready** and check **Internet** on the node card before directing traffic through it.
+
+<a id="dns"></a>
+
+### Refresh IP addresses for selected domains
+
+When the IP address of a website changes, a route based on an old DNS answer can stop working. With Server 2.0.75, the controller can refresh IPv4 addresses in the background, even when nobody is visiting the site. It uses the TTL of A and CNAME records. After you reorder routes, the controller checks unexpired DNS answers against the new rule order.
+
+1. In **Routes**, apply the rule for the domain or its GeoSite category. Background refresh does not create a route.
+2. On the controller, check the current configuration. A fresh installation has an empty list.
+
+~~~sh
+sudo /opt/awg-fleet/mskvpn-server routing-dns
+~~~
+
+3. Replace the example domains with your own. Each command sets the **entire list** of up to 64 public hostnames. Wildcards and IP addresses are unsupported. Restart the service to apply the list. This can briefly interrupt connections.
+
+~~~sh
+sudo /opt/awg-fleet/mskvpn-server routing-dns --domains=app.example.com,files.example.com
+sudo systemctl restart awg-fleet
+~~~
+
+**If the gateway sees different IP addresses**, you can also use DNS answers from a trusted [UCG WAN 1.2.8 gateway](ucg.en.md#p6). In step 3 use the commands below instead, replacing `office` with the name of an active gateway subscription. These answers travel through the VPN to your controller and apply only to that subscription. You can specify up to 32 names separated by commas. Reapply the settings if you rebind a subscription.
+
+~~~sh
+sudo /opt/awg-fleet/mskvpn-server routing-dns --domains=app.example.com,files.example.com --gateways=office
+sudo systemctl restart awg-fleet
+~~~
+
+Run the command in step 2 again to check the saved names and gateway count. Test the site from a connected device. A browser using a separate encrypted DNS resolver may get different addresses.
+
+To turn off background refresh and gateway reporting, run
+
+~~~sh
+sudo /opt/awg-fleet/mskvpn-server routing-dns --disable
+sudo systemctl restart awg-fleet
+~~~
 
 ## 6. Allow access to one service on a private network
 

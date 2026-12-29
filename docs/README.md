@@ -1,8 +1,8 @@
-**Русский** · [English](README.en.md) · [Список изменений](../CHANGELOG.md) · [Скачать документацию RU + EN](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.74/MSKVpn-Docs-2.0.74-RU-EN.zip)
+**Русский** · [English](README.en.md) · [Список изменений](../CHANGELOG.md) · [Скачать документацию RU + EN](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/MSKVpn-Docs-2.0.75-RU-EN.zip)
 
 # MSKVpn — установка VPN-сервера, подключение и управление доступом
 
-**Сервер 2.0.74** · Android 0.6.34 · Windows и Linux 0.1.23 · Linux Console 0.1.23 · UCG WAN 1.2.4
+**Сервер 2.0.75** · Android 0.6.34 · Windows и Linux 0.1.23 · Linux Console 0.1.23 · UCG WAN 1.2.8
 
 | Задача | Раздел |
 | --- | --- |
@@ -10,7 +10,9 @@
 | Посмотреть консоль без установки | [Галерея с примерами](gallery.md) |
 | Развернуть или обновить сервер | [Установка и резервная копия](install.md) |
 | Подключить телефон или компьютер | [Клиенты и обновления](clients.md) |
-| Подключить UCG Fiber или UCG Ultra | [Установка, маршрутизация и восстановление](ucg.md) · [PDF](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.74/MSKVpn-UCG-1.2.4-RU.pdf) |
+| Подключить UCG Fiber или UCG Ultra | [Установка, маршрутизация и восстановление](ucg.md) · [Обновление с 1.2.4](ucg.md#p6) · [PDF](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/MSKVpn-UCG-1.2.8-RU.pdf) |
+| Обновлять адреса сайтов по DNS | [Настройка на центре и ответы от шлюза](guide.md#dns) |
+| Проверить версии клиентов по релизам | [История выпусков на GitHub](clients.md#versions) |
 | Подключить Linux без рабочего стола | [Console через SSH](console.md) |
 | Выдать QR, настроить маршруты и права устройств | [Руководство администратора](guide.md) |
 | Выдать гостевой доступ на 30 дней с лимитом 30 ГиБ | [Срок QR и квота трафика](guide.md#2-создайте-подписку) |
