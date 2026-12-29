@@ -2,6 +2,24 @@
 
 # MSKVpn changelog
 
+## [2.0.75](https://github.com/iotdev-dev/MSKVpn/releases/tag/v2.0.75) · 29 December 2026
+
+### Server 2.0.75 Standard
+
+- After a change in route order, the controller reapplies the rules to DNS answers that are still valid. [Background DNS refresh](docs/guide.en.md#dns) tracks IPv4 changes for selected domains using the TTL of A and CNAME records. The list starts empty.
+- A trusted UniFi gateway can send its local DNS answers over the VPN to your controller. Each answer affects only the gateway’s subscription. Enable this option explicitly if your gateway and controller get different addresses.
+- Use the same signed `.run` file for a [fresh installation](docs/install.en.md) or an [upgrade from 2.0.74 Standard](docs/install.en.md#upgrade). Make a backup, check the SHA-256 digest and verify both signatures in the console before confirming.
+
+### UniFi UCG WAN 1.2.8
+
+- For a [new installation](docs/ucg.en.md), use **Install-RU** with `setup.sh` and a new QR code. For a [direct upgrade from 1.2.4](docs/ucg.en.md#p6), use **Upgrade-from-1.2.4-RU** with `upgrade.sh`. The upgrade keeps the existing profile. Expect a short VPN interruption.
+- The upgrade wizard checks the existing build and the connection. After a successful check, type `CONFIRM` within 30 seconds. If you lose the session, check the installed version and status before trying again.
+- Device coverage is limited to UCG Fiber and UCG Ultra (A678) with UniFi OS 6.0.19 and Network 11.1.65. The direct upgrade and rollback were tested in a lab. The direct upgrade has not been run on physical gateways.
+
+### Other clients
+
+Android 0.6.34 (build 43), Desktop 0.1.23 for Windows and Linux, and Linux Console 0.1.23 are identical to the files in release 2.0.74. If you already have these versions, keep them. [Client release history](docs/clients.en.md#versions).
+
 ## [2.0.74](https://github.com/iotdev-dev/MSKVpn/releases/tag/v2.0.74) · December 28, 2026
 
 ### Standard server
