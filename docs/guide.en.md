@@ -4,7 +4,7 @@
 
 # Give a device access and verify its connection
 
-This guide covers MSKVpn Server 2.0.75 Standard. You can connect your first device with just the central server. Add regional nodes later if you need other internet exits.
+This guide covers MSKVpn Server 2.0.76 Standard. You can connect your first device with just the central server. Add regional nodes later if you need other internet exits.
 
 **Each subscription is linked to one device.** If someone uses a phone and a laptop, create two subscriptions. That way, you can disable a lost phone while keeping the laptop connected.
 
@@ -68,13 +68,15 @@ Select the wrench icon **Subscription actions** next to the name, then choose **
 
 ## 5. Choose an exit for a website
 
+**Which exit should I use?** Open **Routes → Route check → Compare exits**. The [route tester](route-tester.en.md) checks reachability through the controller and nodes without changing any rules. If you chose **Add to draft**, continue with draft review in the tester guide. The steps below show how to create the rule manually.
+
 Try your first rule on a test subscription. Global routes affect all users.
 
 1. Go to **Subscriptions → Subscription actions → Subscription routes → Add rule**.
 2. Name the rule, for example `Portal`, and select an **Exit** using the table below.
 3. Choose **Exact domain** and enter a hostname such as `portal.example.org` without `https://` or a path. To include the entire zone, choose **Domain and subdomains**. Select **Add to rule**.
 4. Select **Check routes**. If an earlier rule already covers this address, review the order and move your rule up as needed. Select **Apply routes**.
-5. Open **Routes → Route check**, select the subscription, enter a real domain or IPv4 address and select **Check route**. The check uses IP addresses and the DNS cache. To see which exit an application actually uses, repeat the request from the device and open **Activity**.
+5. Open **Routes → Route check**, scroll down to **Actual subscription route**, select the subscription, enter a real domain or IPv4 address and select **Check route**. The check uses IP addresses and the DNS cache. To see which exit an application actually uses, repeat the request from the device and open **Activity**.
 
 | Exit | When to use it |
 | --- | --- |
@@ -95,7 +97,11 @@ Enter the node name, two-letter region code and fully qualified domain name. Sel
 
 ### Refresh IP addresses for selected domains
 
-When the IP address of a website changes, a route based on an old DNS answer can stop working. With Server 2.0.75, the controller can refresh IPv4 addresses in the background, even when nobody is visiting the site. It uses the TTL of A and CNAME records. After you reorder routes, the controller checks unexpired DNS answers against the new rule order.
+When the IP address of a website changes, a route based on an old DNS answer can stop working. With Server 2.0.76, the controller can refresh IPv4 addresses in the background, even when nobody is visiting the site. It uses the TTL of A and CNAME records. After you reorder routes, the controller checks unexpired DNS answers against the new rule order.
+
+**Add one hostname in the console.** In the [route tester](route-tester.en.md), enable **Refresh IPs from DNS** for an exact domain in a global rule. Applying the rule adds the hostname to the existing list without a restart.
+
+**Replace the entire list over SSH.** The following commands set the complete list and require a service restart.
 
 1. In **Routes**, apply the rule for the domain or its GeoSite category. Background refresh does not create a route.
 2. On the controller, check the current configuration. A fresh installation has an empty list.

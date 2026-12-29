@@ -1,10 +1,10 @@
 [MSKVpn](../README.en.md) / [Documentation](README.en.md) / Server installation · [Русский](install.md) | **English**
 
-# Install MSKVpn Server 2.0.75
+# Install MSKVpn Server 2.0.76
 
 <a id="upgrade"></a>
 
-**Already running 2.0.74 Standard?** Follow the [server upgrade guide](server-upgrade.en.md). If you received a QR invitation, [install a client](clients.en.md).
+**Already running 2.0.75 Standard?** Follow the [server upgrade guide](server-upgrade.en.md). If you received a QR invitation, [install a client](clients.en.md).
 
 Start with a dedicated VPS with a public IPv4 address. For the shortest setup, leave the domain blank and open the console through SSH. You can add HTTPS later.
 
@@ -18,7 +18,7 @@ Start with a dedicated VPS with a public IPv4 address. For the shortest setup, l
 > [!IMPORTANT]
 > Use a dedicated server. The gateway enables IPv4 forwarding and configures inbound nftables rules. Other services may become unreachable from the internet. Open your provider’s recovery console before starting. Keep your current SSH session open until you have verified access in a second window.
 
-The language prompt comes from the 2.0.73 setup wizard. The other eight terminal screenshots show **2.0.72** in Russian, replayed from test installations on Debian 12 x86‑64 with a local package mirror. The password and private console path are hidden. **2.0.75 begins with a language prompt.** Use the commands and checksum in this guide. The version, message language and APT output may differ from the screenshots.
+The language prompt comes from the 2.0.73 setup wizard. The other eight terminal screenshots show **2.0.72** in Russian, replayed from test installations on Debian 12 x86‑64 with a local package mirror. The password and private console path are hidden. **2.0.76 begins with a language prompt.** Use the commands and checksum in this guide. The version, message language and APT output may differ from the screenshots.
 
 **Replace `192.0.2.10`, `vpn.example.com`, `gw.example.com` and `admin` with your own values.**
 
@@ -91,29 +91,29 @@ Check the addresses and the processes listening on the web ports. If another app
 
 ## 2. Download and verify the installer on the server
 
-Open [release v2.0.75](https://github.com/iotdev-dev/MSKVpn/releases/tag/v2.0.75) or download the [standard installer](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/MSKVpn-Server-2.0.75.run) and [SHA-256 list](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/SHA256SUMS.txt) directly on the server. One installer covers both architectures. You can skip GitHub’s automatic **Source code** archives.
+Open [release v2.0.76](https://github.com/iotdev-dev/MSKVpn/releases/tag/v2.0.76) or download the [standard installer](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.76/MSKVpn-Server-2.0.76.run) and [SHA-256 file](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.76/MSKVpn-Server-2.0.76.run.sha256) directly on the server. One installer covers both architectures. You can skip GitHub’s automatic **Source code** archives.
 
 If `curl` is missing, run `sudo apt-get update && sudo apt-get install -y curl ca-certificates`. Use a separate directory for this release.
 
 ~~~sh
-mkdir -p ~/mskvpn/2.0.75 &&
-cd ~/mskvpn/2.0.75 &&
-base=https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75 &&
-curl -fL --retry 3 -o MSKVpn-Server-2.0.75.run "$base/MSKVpn-Server-2.0.75.run" &&
-curl -fL --retry 3 -o SHA256SUMS.txt "$base/SHA256SUMS.txt" &&
-LC_ALL=C sha256sum -c --ignore-missing SHA256SUMS.txt
+mkdir -p ~/mskvpn/2.0.76 &&
+cd ~/mskvpn/2.0.76 &&
+base=https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.76 &&
+curl -fL --retry 3 -o MSKVpn-Server-2.0.76.run "$base/MSKVpn-Server-2.0.76.run" &&
+curl -fL --retry 3 -o MSKVpn-Server-2.0.76.run.sha256 "$base/MSKVpn-Server-2.0.76.run.sha256" &&
+LC_ALL=C sha256sum -c MSKVpn-Server-2.0.76.run.sha256
 ~~~
 
-**Stop** if either download fails or you do not see `MSKVpn-Server-2.0.75.run: OK`. The `--ignore-missing` option skips client packages you did not download. The expected SHA-256 for the server installer is
+**Stop** if either download fails or you do not see `MSKVpn-Server-2.0.76.run: OK`. The installer’s SHA-256 digest is shown below.
 
 ~~~text
-3147f0eb6c294cc9cedc6365644ed05df49c95fdc22c2c3ef0ecb910876674be
+6a2fc3962791f8eac69e9ad09a21a283e7f27cdab6f96ae3048507fa6f0b2d71
 ~~~
 
-The checksum file published with the release can detect download errors. To verify the file independently, compare the output of `sha256sum MSKVpn-Server-2.0.75.run` with a checksum obtained through a trusted channel. Then check the embedded archive.
+The checksum file published with the release can detect download errors. To verify the file independently, compare the output of `sha256sum MSKVpn-Server-2.0.76.run` with a checksum obtained through a trusted channel. Then check the embedded archive.
 
 ~~~sh
-sh ./MSKVpn-Server-2.0.75.run --check
+sh ./MSKVpn-Server-2.0.76.run --check
 ~~~
 
 [![Checksum and package verification in the terminal](install-verify.png)](install-verify.png)
@@ -131,7 +131,7 @@ Use an interactive SSH session. Avoid redirecting input or output to a file or p
 **Server with its own public IPv4 address.** If `src` from step 1 is correct, run the standard command.
 
 ~~~sh
-sudo sh ./MSKVpn-Server-2.0.75.run
+sudo sh ./MSKVpn-Server-2.0.76.run
 ~~~
 
 <details>
@@ -140,20 +140,20 @@ sudo sh ./MSKVpn-Server-2.0.75.run
 **Server behind NAT.** Supply the external IPv4 address so that setup can check DNS against the address clients see.
 
 ~~~sh
-sudo env MSKVPN_PUBLIC_IPV4=192.0.2.10 sh ./MSKVpn-Server-2.0.75.run
+sudo env MSKVPN_PUBLIC_IPV4=192.0.2.10 sh ./MSKVpn-Server-2.0.76.run
 ~~~
 
 **Separate VPN hostname.** Use this command if devices should connect to a different hostname.
 
 ~~~sh
-sudo env MSKVPN_ENDPOINT_HOST=gw.example.com sh ./MSKVpn-Server-2.0.75.run
+sudo env MSKVPN_ENDPOINT_HOST=gw.example.com sh ./MSKVpn-Server-2.0.76.run
 ~~~
 
 This hostname applies to both VPN endpoints. HTTPS must be enabled separately. Behind NAT, put both variables after `env` in a single command. The optional `MSKVPN_SSH_PORT=2222` checks the actual listening port on the server. It leaves the OpenSSH configuration unchanged.
 
 </details>
 
-**Select the installer language first.** Before verifying the package, an interactive 2.0.75 installation displays the following menu. The language in parentheses depends on the server locale.
+**Select the installer language first.** Before verifying the package, an interactive 2.0.76 installation displays the following menu. The language in parentheses depends on the server locale.
 
 [![Server 2.0.73 installer language prompt](install-language.png)](install-language.png)
 
@@ -248,7 +248,7 @@ sudo env MSKVPN_LANG=en /opt/awg-fleet/mskvpn-server install-finish
 
 [![Both services active, 2.0.72 example and console access details shown again](install-check.png)](install-check.png)
 
-- Two `active` lines mean the gateway and console are running. The next command should return `2.0.75`.
+- Two `active` lines mean the gateway and console are running. The next command should return `2.0.76`.
 - `install-finish` checks the console again and shows its URL. It does not display the password again. If the SSH command contains `SERVER_IP`, substitute the address from step 1 and verify the username and port.
 - In **Routes → Geo databases**, check the six GeoIP and GeoSite files. The counter can show `0/6` while the background update runs. If you see “download failed”, check DNS resolution, system time and outbound HTTPS access. Wait for the listed retry time.
 
@@ -270,7 +270,7 @@ sudo env MSKVPN_LANG=en /opt/awg-fleet/mskvpn-server install-finish
 
 | Symptom | What to check |
 | --- | --- |
-| Download, SHA-256 or `--check` failure | Stop. Confirm that the `.run` file and `SHA256SUMS.txt` are from the same release. Repeat step 2 in an empty directory. |
+| Download, SHA-256 or `--check` failure | Stop. Confirm that the `.run` file and `MSKVpn-Server-2.0.76.run.sha256` are from the same release. Repeat step 2 in an empty directory. |
 | No `TUN OK` or an nftables error | Check that the provider allows TUN and network rules. Use a full virtual machine if the container has restricted privileges. |
 | No SSH port detected | Compare `sudo ss -ltnp` with `systemctl status ssh.socket ssh.service --no-pager`. The server must use a single SSH port number. Behind NAT, the external port can differ. |
 | APT failed to install dependencies | Run `sudo apt-get update`. Check DNS, mirror access and free space with `df -h /`. If APT is busy, wait for the other operation to finish. |
@@ -290,4 +290,4 @@ sudo journalctl -u awg-fleet -u mskvpn-console -n 60 --no-pager
 
 Before filing an [issue](https://github.com/iotdev-dev/MSKVpn/issues), remove passwords, keys, QR codes, addresses and the console path. Include only the lines that relate to the error.
 
-[Back to top](#install-mskvpn-server-2075) · [Documentation](README.en.md) · [Clients](clients.en.md) · [Administrator guide](guide.en.md)
+[Back to top](#install-mskvpn-server-2076) · [Documentation](README.en.md) · [Clients](clients.en.md) · [Administrator guide](guide.en.md)

@@ -6,7 +6,7 @@ If your phones already use WireGuard, start by checking which profiles you can k
 
 **MSKVpn** combines an [AmneziaWG](components.en.md) server, a web console and apps for Android, Windows and Linux. The server owner can set an expiry date and a data cap for each device, choose exits by domain and control connections between devices. To connect, you need your own server or an invitation from an administrator.
 
-> Prepared by iotdev.dev, the developer of MSKVpn, on 26 December 2026. MSKVpn details were updated on 29 December. This comparison covers [release 2.0.75](https://github.com/iotdev-dev/MSKVpn/releases/tag/v2.0.75) and the project documentation linked below. It focuses on setup and administration. We did not benchmark performance or test security.
+> Prepared by iotdev.dev, the developer of MSKVpn, on 26 December 2026. MSKVpn details were updated on 29 December. This comparison covers [release 2.0.76](https://github.com/iotdev-dev/MSKVpn/releases/tag/v2.0.76) and the project documentation linked below. It focuses on setup and administration. We did not benchmark performance or test security.
 
 ## Choose by task
 
@@ -49,7 +49,7 @@ In MSKVpn, you can choose exits on the server for a single laptop. For example, 
 
 [![Domain rules and a regional exit in the MSKVpn console](routes.en.png)](routes.en.png)
 
-[Set up and verify a route for one device](guide.en.md#5-choose-an-exit-for-a-website)
+[Set up and verify a route for one device](guide.en.md#5-choose-an-exit-for-a-website) · [Compare exits for a website](route-tester.en.md)
 
 ## MSKVpn vs 3X-UI
 
@@ -79,4 +79,4 @@ Check for overlapping groups and review the destination device's firewall. An ex
 - **Server.** You need Linux with IPv4, systemd, TUN and nftables support. A domain is optional. You can reach the local console over SSH.
 - **Terms.** MSKVpn's proprietary components are closed source. Free use is limited to [non-commercial purposes](../LICENSE.en.md). Commercial use requires separate permission from the rights holder.
 
-[Explore 16 console screens](gallery.en.md) · [Install the server](install.en.md) · [Choose a client](clients.en.md) · [Download the release](https://github.com/iotdev-dev/MSKVpn/releases/tag/v2.0.75)
+[Explore 16 console screens](gallery.en.md) · [Install the server](install.en.md) · [Choose a client](clients.en.md) · [Download the release](https://github.com/iotdev-dev/MSKVpn/releases/tag/v2.0.76)

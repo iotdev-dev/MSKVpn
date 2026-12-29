@@ -2,9 +2,9 @@
 
 # Сторонние компоненты клиентов MSKVpn
 
-[Главная](../README.md) · [Установка клиентов](clients.md) · [Компоненты сервера](components.md) · [Лицензии и уведомления (ZIP)](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/THIRD-PARTY-NOTICES.zip)
+[Главная](../README.md) · [Установка клиентов](clients.md) · [Компоненты сервера](components.md) · [Лицензии и уведомления (ZIP)](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.76/THIRD-PARTY-NOTICES.zip)
 
-В выпуск MSKVpn Server 2.0.75 входят **Android 0.6.34** (код версии 43) и **Desktop 0.1.23** для Windows и Linux. В колонке «Версия» для отдельных сборок указан короткий идентификатор коммита. Ссылки ведут на страницы проектов, где текущий выпуск может быть новее.
+В выпуск MSKVpn Server 2.0.76 входят **Android 0.6.34** (код версии 43) и **Desktop 0.1.23** для Windows и Linux. В колонке «Версия» для отдельных сборок указан короткий идентификатор коммита. Ссылки ведут на страницы проектов, где текущий выпуск может быть новее.
 
 ## Linux Console и UniFi
 
@@ -57,4 +57,4 @@
 - Android использует [x/exp](https://github.com/golang/exp) `9bf2ced13842` и [x/time](https://github.com/golang/time) 0.15.0.
 - Desktop использует [x/exp и x/exp/shiny](https://github.com/golang/exp) `7e4ce0ab07d0` и [x/xerrors](https://github.com/golang/xerrors) `5ec99f83aff1`.
 
-[Условия MSKVpn](../LICENSE.md) распространяются на собственные компоненты проекта. Права на перечисленные сторонние проекты сохраняются за их авторами. Условия использования каждого компонента приведены в его лицензии и [сопроводительных уведомлениях](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/THIRD-PARTY-NOTICES.zip).
+[Условия MSKVpn](../LICENSE.md) распространяются на собственные компоненты проекта. Права на перечисленные сторонние проекты сохраняются за их авторами. Условия использования каждого компонента приведены в его лицензии и [сопроводительных уведомлениях](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.76/THIRD-PARTY-NOTICES.zip).

@@ -8,12 +8,12 @@
 
 | Gateway state | Instructions | Download | Final response |
 | --- | --- | --- | --- |
-| No client yet | [Install from scratch](#p2) | [Install-RU](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/MSKVpn-UCG-WAN-1.2.8-Install-RU.zip) | `OK` |
-| 1.2.4 · `confirmed` | [Upgrade without a QR code](#p6) | [Upgrade-from-1.2.4-RU](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/MSKVpn-UCG-WAN-1.2.8-Upgrade-from-1.2.4-RU.zip) | `CONFIRM` |
+| No client yet | [Install from scratch](#p2) | [Install-RU](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.76/MSKVpn-UCG-WAN-1.2.8-Install-RU.zip) | `OK` |
+| 1.2.4 · `confirmed` | [Upgrade without a QR code](#p6) | [Upgrade-from-1.2.4-RU](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.76/MSKVpn-UCG-WAN-1.2.8-Upgrade-from-1.2.4-RU.zip) | `CONFIRM` |
 | 1.2.8 · `confirmed` | [Check the connection](#p5) | None | — |
 | Lost the connection or unsure | [Check status](#p7) | Wait | — |
 
-[Full PDF guide](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/MSKVpn-UCG-1.2.8-EN.pdf) · [SHA-256](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/SHA256SUMS.txt)
+[Full PDF guide](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.76/MSKVpn-UCG-1.2.8-EN.pdf) · [SHA-256](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.76/SHA256SUMS.txt)
 
 <a id="p1"></a>
 <a id="p2"></a>
@@ -33,7 +33,7 @@ Open UniFi in a browser and MSKTerm side by side. Run Windows commands on your P
 
 ### 1. Verify the ZIP on your PC
 
-[Download MSKVpn-UCG-WAN-1.2.8-Install-RU.zip](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/MSKVpn-UCG-WAN-1.2.8-Install-RU.zip)
+[Download MSKVpn-UCG-WAN-1.2.8-Install-RU.zip](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.76/MSKVpn-UCG-WAN-1.2.8-Install-RU.zip)
 
 Open the download folder in File Explorer. Type `cmd` in the address bar and press `Enter`.
 
@@ -207,7 +207,7 @@ Back up UniFi under **Settings → Control Plane → Backups**. From another por
 
 ### 1. On your computer, verify and extract the upgrade ZIP
 
-[Download MSKVpn-UCG-WAN-1.2.8-Upgrade-from-1.2.4-RU.zip](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/MSKVpn-UCG-WAN-1.2.8-Upgrade-from-1.2.4-RU.zip)
+[Download MSKVpn-UCG-WAN-1.2.8-Upgrade-from-1.2.4-RU.zip](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.76/MSKVpn-UCG-WAN-1.2.8-Upgrade-from-1.2.4-RU.zip)
 
 **Windows   /   open cmd in the ZIP folder**
 

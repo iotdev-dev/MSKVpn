@@ -8,12 +8,12 @@
 
 | Что на шлюзе | Куда перейти | Какой файл скачать | Последний ответ |
 | --- | --- | --- | --- |
-| Ещё нет клиента | [Установить с нуля](#p2) | [Install-RU](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/MSKVpn-UCG-WAN-1.2.8-Install-RU.zip) | `OK` |
-| 1.2.4 · `confirmed` | [Обновить без QR](#p6) | [Upgrade-from-1.2.4-RU](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/MSKVpn-UCG-WAN-1.2.8-Upgrade-from-1.2.4-RU.zip) | `CONFIRM` |
+| Ещё нет клиента | [Установить с нуля](#p2) | [Install-RU](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.76/MSKVpn-UCG-WAN-1.2.8-Install-RU.zip) | `OK` |
+| 1.2.4 · `confirmed` | [Обновить без QR](#p6) | [Upgrade-from-1.2.4-RU](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.76/MSKVpn-UCG-WAN-1.2.8-Upgrade-from-1.2.4-RU.zip) | `CONFIRM` |
 | 1.2.8 · `confirmed` | [Проверить соединение](#p5) | Ничего | — |
 | Связь оборвалась или версия неизвестна | [Определить состояние](#p7) | Пока ничего | — |
 
-[Полная инструкция в PDF](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/MSKVpn-UCG-1.2.8-RU.pdf) · [SHA-256](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/SHA256SUMS.txt)
+[Полная инструкция в PDF](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.76/MSKVpn-UCG-1.2.8-RU.pdf) · [SHA-256](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.76/SHA256SUMS.txt)
 
 <a id="p1"></a>
 <a id="p2"></a>
@@ -33,7 +33,7 @@
 
 ### 1. Проверьте ZIP на компьютере
 
-[Скачать MSKVpn-UCG-WAN-1.2.8-Install-RU.zip](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/MSKVpn-UCG-WAN-1.2.8-Install-RU.zip)
+[Скачать MSKVpn-UCG-WAN-1.2.8-Install-RU.zip](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.76/MSKVpn-UCG-WAN-1.2.8-Install-RU.zip)
 
 Откройте папку с ZIP в Проводнике. Введите `cmd` в адресной строке, нажмите `Enter`.
 
@@ -207,7 +207,7 @@ Settings → Policy Table → Create New Policy → Route → Policy-Based. Ес
 
 ### 1. На компьютере проверьте и распакуйте ZIP обновления
 
-[Скачать MSKVpn-UCG-WAN-1.2.8-Upgrade-from-1.2.4-RU.zip](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/MSKVpn-UCG-WAN-1.2.8-Upgrade-from-1.2.4-RU.zip)
+[Скачать MSKVpn-UCG-WAN-1.2.8-Upgrade-from-1.2.4-RU.zip](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.76/MSKVpn-UCG-WAN-1.2.8-Upgrade-from-1.2.4-RU.zip)
 
 **Windows   /   откройте cmd в папке с ZIP**
 

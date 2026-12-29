@@ -26,11 +26,11 @@ command -v curl
 
 Должны появиться `amd64` или `arm64`, затем `systemd`, `TUN OK` и путь к `curl`. Если отсутствует только `curl`, установите его командой `sudo apt update && sudo apt install curl ca-certificates`. При другом результате остановитесь.
 
-**Окно А.** Скопируйте блок целиком. Команды выберут пакет **Console 0.1.23** для вашей архитектуры, скачают его из выпуска 2.0.75 и проверят контрольную сумму.
+**Окно А.** Скопируйте блок целиком. Команды выберут пакет **Console 0.1.23** для вашей архитектуры, скачают его из выпуска 2.0.76 и проверят контрольную сумму.
 
 ~~~sh
 mkdir -p ~/mskvpn-console/0.1.23 && cd ~/mskvpn-console/0.1.23
-base=https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75
+base=https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.76
 pkg="mskvpn-console_0.1.23_$(dpkg --print-architecture).deb"
 curl -fL --retry 3 -o "$pkg" "$base/$pkg" &&
 curl -fL --retry 3 -o SHA256SUMS.txt "$base/SHA256SUMS.txt" &&
@@ -48,7 +48,7 @@ systemctl is-active mskvpn-console
 
 Ожидайте `active`. Если служба не запустилась, перейдите к [диагностике](#maintenance). На этом этапе запущена служба управления, VPN ещё не подключён.
 
-Файлы для ручной проверки — [amd64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/mskvpn-console_0.1.23_amd64.deb) · [arm64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/mskvpn-console_0.1.23_arm64.deb) · [SHA256SUMS.txt](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/SHA256SUMS.txt).
+Файлы для ручной проверки — [amd64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.76/mskvpn-console_0.1.23_amd64.deb) · [arm64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.76/mskvpn-console_0.1.23_arm64.deb) · [SHA256SUMS.txt](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.76/SHA256SUMS.txt).
 
 <a id="panel"></a>
 

@@ -20,13 +20,13 @@
 
 [Server setup](install.en.md) is for running your own controller. If you have an invitation, go straight to the instructions for your device. [Publish client updates](#admin) · [Release history](#versions)
 
-All files on this page come from [release 2.0.75](https://github.com/iotdev-dev/MSKVpn/releases/tag/v2.0.75). Use [SHA256SUMS.txt](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/SHA256SUMS.txt) from that release. If a digest differs, stop and download the file again. To verify the origin independently, obtain the digest through a trusted channel.
+All files on this page come from [release 2.0.76](https://github.com/iotdev-dev/MSKVpn/releases/tag/v2.0.76). Use [SHA256SUMS.txt](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.76/SHA256SUMS.txt) from that release. If a digest differs, stop and download the file again. To verify the origin independently, obtain the digest through a trusted channel.
 
 <a id="android"></a>
 
 ## Android 0.6.34
 
-**[Download the APK · build 43](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/MSKVpn-0.6.34.apk)** · Android 8.0 or later · ARM64 or x86-64
+**[Download the APK · build 43](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.76/MSKVpn-0.6.34.apk)** · Android 8.0 or later · ARM64 or x86-64
 
 <details>
 <summary>Check the APK before installation</summary>
@@ -54,7 +54,7 @@ bf1e4f85e6cee908f3298548c397da4a4752fec5464ee5ac7567de7913792bda
 
 ## Windows 10 or later
 
-**[Download Desktop 0.1.23](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/MSKVpn-Desktop-0.1.23-Windows-Setup.exe)** · One EXE for x64 and ARM64
+**[Download Desktop 0.1.23](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.76/MSKVpn-Desktop-0.1.23-Windows-Setup.exe)** · One EXE for x64 and ARM64
 
 The EXE has no embedded Authenticode signature. Open the download folder in File Explorer, type `powershell` in the address bar and press Enter. Run the command below. Compare the result with the digest below it. All 64 characters must match, ignoring case.
 
@@ -84,7 +84,7 @@ dpkg --print-architecture
 test -c /dev/net/tun && echo 'TUN OK'
 ~~~
 
-**2.** If you see `TUN OK`, download **one** DEB matching the first command’s output — [amd64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/mskvpn-desktop_0.1.23_amd64.deb) · [arm64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/mskvpn-desktop_0.1.23_arm64.deb). Save [SHA256SUMS.txt](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/SHA256SUMS.txt) alongside it. Stop if you have a different architecture or TUN is missing.
+**2.** If you see `TUN OK`, download **one** DEB matching the first command’s output — [amd64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.76/mskvpn-desktop_0.1.23_amd64.deb) · [arm64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.76/mskvpn-desktop_0.1.23_arm64.deb). Save [SHA256SUMS.txt](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.76/SHA256SUMS.txt) alongside it. Stop if you have a different architecture or TUN is missing.
 
 **3.** Open a terminal in the folder containing both files and run the check.
 
@@ -139,15 +139,15 @@ If your administrator has published an update, connect to the VPN and click **Ch
 
 ## Publish updates in the console
 
-[Upgrade the central server to 2.0.75](server-upgrade.en.md). For in-app updates, upload the original ZIP files containing the manifest and both signatures. Keep each archive intact.
+[Upgrade the central server to 2.0.76](server-upgrade.en.md). For in-app updates, upload the original ZIP files containing the manifest and both signatures. Keep each archive intact.
 
 The screenshots show Android 0.6.33 and Desktop 0.1.22 from [release 2.0.73](#versions). Use the ZIP files in the table below for a new deployment.
 
 | Channel | Update bundle |
 | --- | --- |
-| Android | [0.6.34 · build 43](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/mskvpn-0.6.34-android.zip) |
-| Windows | [0.1.23 · x64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/mskvpn-0.1.23-windows-amd64.zip) · [0.1.23 · ARM64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/mskvpn-0.1.23-windows-arm64.zip) |
-| Linux | [0.1.23 · x64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/mskvpn-0.1.23-linux-amd64.zip) · [0.1.23 · ARM64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/mskvpn-0.1.23-linux-arm64.zip) |
+| Android | [0.6.34 · build 43](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.76/mskvpn-0.6.34-android.zip) |
+| Windows | [0.1.23 · x64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.76/mskvpn-0.1.23-windows-amd64.zip) · [0.1.23 · ARM64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.76/mskvpn-0.1.23-windows-arm64.zip) |
+| Linux | [0.1.23 · x64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.76/mskvpn-0.1.23-linux-amd64.zip) · [0.1.23 · ARM64](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.76/mskvpn-0.1.23-linux-arm64.zip) |
 
 **Clients → Android releases.** Click **Select ZIP → Upload release**. Check that the version code is **43**. Click **Publish** if the release is not active yet.
 
@@ -165,11 +165,14 @@ The in-app updater verifies the manifest with Ed25519 and ML-DSA-65. Installing 
 
 Each row lists the client packages attached to that release. A dash means the release has no package for that platform. Verify each download against `SHA256SUMS.txt` from the same release.
 
+**Upgrading only the server from 2.0.75?** The client downloads are byte-for-byte identical. Keep the clients you already installed from that release.
+
 | GitHub release | Android · build | Desktop · Windows and Linux | Linux Console | UniFi UCG WAN |
 | --- | --- | --- | --- | --- |
+| [2.0.76](https://github.com/iotdev-dev/MSKVpn/releases/tag/v2.0.76) | 0.6.34 · 43 | 0.1.23 | 0.1.23 | 1.2.8 |
 | [2.0.75](https://github.com/iotdev-dev/MSKVpn/releases/tag/v2.0.75) | 0.6.34 · 43 | 0.1.23 | 0.1.23 | 1.2.8 |
 | [2.0.74](https://github.com/iotdev-dev/MSKVpn/releases/tag/v2.0.74) | 0.6.34 · 43 | 0.1.23 | 0.1.23 | 1.2.4 |
 | [2.0.73](https://github.com/iotdev-dev/MSKVpn/releases/tag/v2.0.73) | 0.6.33 · 42 | 0.1.22 | — | — |
 | [2.0.72](https://github.com/iotdev-dev/MSKVpn/releases/tag/v2.0.72) | 0.6.32 · 41 | 0.1.20 | — | — |
 
-[Client components](client-components.en.md) · [Server components](components.en.md) · [Terms of use](../LICENSE.en.md) · [Third-party notices](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/THIRD-PARTY-NOTICES.zip)
+[Client components](client-components.en.md) · [Server components](components.en.md) · [Terms of use](../LICENSE.en.md) · [Third-party notices](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.76/THIRD-PARTY-NOTICES.zip)

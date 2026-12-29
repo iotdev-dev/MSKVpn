@@ -1,4 +1,4 @@
-[Русский](README.md) · **English** · [Home](../README.en.md) · [Changelog](../CHANGELOG.en.md) · [Download offline guides RU + EN](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.75/MSKVpn-Docs-2.0.75-RU-EN.zip)
+[Русский](README.md) · **English** · [Home](../README.en.md) · [Changelog](../CHANGELOG.en.md) · [Download offline guides RU + EN](https://github.com/iotdev-dev/MSKVpn/releases/download/v2.0.76/MSKVpn-Docs-2.0.76-RU-EN.zip)
 
 # Install and connect MSKVpn
 
@@ -19,7 +19,7 @@ If you already have a gateway QR code, check its expiry and upload the PNG when 
 ## Set up or upgrade a server
 
 - [Install on a new VPS](install.en.md) → [issue a QR](guide.en.md#2-create-a-subscription) → [check traffic](guide.en.md#4-check-that-traffic-is-flowing).
-- [Upgrade a running server from 2.0.74 Standard to 2.0.75](server-upgrade.en.md). Make a backup first.
+- [Upgrade a running server from 2.0.75 Standard to 2.0.76](server-upgrade.en.md). Make a backup first.
 
 ## Update a client
 
@@ -33,6 +33,7 @@ If you already have a gateway QR code, check its expiry and upload the PNG when 
 | --- | --- |
 | Choose a self-hosted VPN | [MSKVpn vs six alternatives](compare.en.md) |
 | Explore the console without installing a server | [Gallery and demo](gallery.en.md) |
+| Check latency and availability through different exits | [Route tester, applying and undoing a rule](route-tester.en.md) |
 | Refresh website addresses via DNS | [Controller settings and gateway answers](guide.en.md#dns) |
 | Issue a QR invitation, choose routes and manage device permissions | [Administrator guide](guide.en.md) |
 | Give a guest 30 days of access with a 30 GiB cap | [QR validity and data quotas](guide.en.md#2-create-a-subscription) |
