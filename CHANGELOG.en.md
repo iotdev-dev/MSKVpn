@@ -8,12 +8,14 @@
 
 - After a change in route order, the controller reapplies the rules to DNS answers that are still valid. [Background DNS refresh](docs/guide.en.md#dns) tracks IPv4 changes for selected domains using the TTL of A and CNAME records. The list starts empty.
 - A trusted UniFi gateway can send its local DNS answers over the VPN to your controller. Each answer affects only the gateway’s subscription. Enable this option explicitly if your gateway and controller get different addresses.
-- Use the same signed `.run` file for a [fresh installation](docs/install.en.md) or an [upgrade from 2.0.74 Standard](docs/install.en.md#upgrade). Make a backup, check the SHA-256 digest and verify both signatures in the console before confirming.
+- Use the same signed `.run` file for a [fresh installation](docs/install.en.md) or an [upgrade from 2.0.74 Standard](docs/server-upgrade.en.md). Make a backup, check the SHA-256 digest and verify both signatures in the console before confirming.
+- [Fresh installation](docs/install.en.md) and [server upgrades](docs/server-upgrade.en.md) now have separate guides. [Choose the instructions for your device](docs/README.en.md).
 
 ### UniFi UCG WAN 1.2.8
 
-- For a [new installation](docs/ucg.en.md), use **Install-RU** with `setup.sh` and a new QR code. For a [direct upgrade from 1.2.4](docs/ucg.en.md#p6), use **Upgrade-from-1.2.4-RU** with `upgrade.sh`. The upgrade keeps the existing profile. Expect a short VPN interruption.
-- The upgrade wizard checks the existing build and the connection. After a successful check, type `CONFIRM` within 30 seconds. If you lose the session, check the installed version and status before trying again.
+- The **Install-RU** ZIP now includes a three-page setup guide and copyable commands in Russian. [English quick start](docs/MSKVpn-UCG-1.2.8-Quickstart-EN.pdf) · [Commands](docs/Commands-EN.txt). The ZIP has a new [SHA-256 digest](docs/ucg.en.md#p2). The client, setup wizard and upgrade ZIP are unchanged. Keep your confirmed 1.2.8 installation.
+- For a [new installation](docs/ucg.en.md#p2), use **Install-RU** with `setup.sh` and a new QR code. For a [direct upgrade from 1.2.4](docs/ucg.en.md#p6), use **Upgrade-from-1.2.4-RU** with `upgrade.sh`. The upgrade keeps the existing profile. Expect a short VPN interruption.
+- For a new installation, type `OK` at the final prompt. For an upgrade from 1.2.4, type `CONFIRM` within 30 seconds after the connection check. If you lose the session, check the installed version and status before trying again.
 - Device coverage is limited to UCG Fiber and UCG Ultra (A678) with UniFi OS 6.0.19 and Network 11.1.65. The direct upgrade and rollback were tested in a lab. The direct upgrade has not been run on physical gateways.
 
 ### Other clients
@@ -26,7 +28,7 @@ Android 0.6.34 (build 43), Desktop 0.1.23 for Windows and Linux, and Linux Conso
 
 - Connected VPN clients can open their controller’s HTTPS website and sign-in page using its configured domain again. The management console still requires authentication.
 - On a fresh installation the wizard detects IPv4 and the SSH port. The public page shows an under-construction message. Replace the sample text in **Site and DNS** before publishing. The contact form and email address are hidden by default.
-- Use the same `MSKVpn-Server-2.0.74.run` for a [new installation](docs/install.en.md) or an [upgrade from 2.0.73 Standard](docs/install.en.md#upgrade). Save a backup, check the version and both signatures in the console, then confirm once. After restart, check the installed version, subscriptions and connectivity from a client.
+- Use the same `MSKVpn-Server-2.0.74.run` for a [new installation](https://github.com/iotdev-dev/MSKVpn/releases/tag/v2.0.74) or an [upgrade from 2.0.73 Standard](https://github.com/iotdev-dev/MSKVpn/releases/tag/v2.0.74). Save a backup, check the version and both signatures in the console, then confirm once. After restart, check the installed version, subscriptions and connectivity from a client.
 
 ### Clients
 
@@ -58,7 +60,7 @@ UCG WAN was tested only on **UCG Fiber and UCG Ultra (A678)** with **UniFi OS 6.
 
 ### Upgrading from 2.0.72
 
-1. [Back up and upgrade the central server](docs/install.en.md#upgrade) using the standard `MSKVpn-Server-2.0.73.run` installer. Check the version and both services.
+1. [Back up and upgrade the central server](https://github.com/iotdev-dev/MSKVpn/releases/tag/v2.0.73) using the standard `MSKVpn-Server-2.0.73.run` installer. Check the version and both services.
 2. To distribute updates through the console, [publish the five signed ZIP bundles](docs/clients.en.md#publish-updates-in-the-console). For manual installation, use the APK, EXE or DEB.
 3. Connect a device, load a website and check its **Online** status and traffic counter in the console.
 
